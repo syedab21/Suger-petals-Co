@@ -13,11 +13,9 @@ import StorySection from '../components/sections/StorySection';
 import SpotlightBand from '../components/common/SpotlightBand';
 import MenuSection from '../components/sections/MenuSection';
 import CustomOrderSection from '../components/sections/CustomOrderSection';
-import GallerySection from '../components/sections/GallerySection';
 import WhySection from '../components/sections/WhySection';
 import NotesSection from '../components/sections/NotesSection';
 import CartDrawer from '../components/overlays/CartDrawer';
-import CustomOrderModal from '../components/overlays/CustomOrderModal';
 import ToastNotice from '../components/common/ToastNotice';
 
 export default function HomePage() {
@@ -27,10 +25,9 @@ export default function HomePage() {
   const { categories } = useCategories();
   const { items: cart, totalItems, addItem, updateQty } = useCart();
 
-  const [filter, setFilter] = useState('All');
+  const [filter, setFilter] = useState('Cakes');
   const [query, setQuery] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
-  const [customOpen, setCustomOpen] = useState(false);
   const [notice, setNotice] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const noticeTimer = useRef(null);
@@ -86,10 +83,10 @@ export default function HomePage() {
       <main>
         <HeroSection
           onShopClick={() => handleNavigate('menu')}
-          onCustomClick={() => setCustomOpen(true)}
+          onCustomClick={() => navigate('/custom-cakes')}
         />
         <MarqueeSection />
-        <StorySection onCustomClick={() => setCustomOpen(true)} />
+        <StorySection onCustomClick={() => navigate('/custom-cakes')} />
         <SpotlightBand
           imageSrc="/images/bento/sweet-as-you-heart.jpeg"
           alt="Sweet as You red heart bento cake in gift box"
@@ -104,8 +101,7 @@ export default function HomePage() {
           onQueryChange={setQuery}
           onAddProduct={handleAddToCart}
         />
-        <CustomOrderSection onCustomClick={() => setCustomOpen(true)} />
-        <GallerySection />
+        <CustomOrderSection onCustomClick={() => navigate('/custom-cakes')} />
         <WhySection />
         <NotesSection />
       </main>
@@ -128,12 +124,6 @@ export default function HomePage() {
           setCartOpen(false);
           handleNavigate('menu');
         }}
-      />
-
-      <CustomOrderModal
-        isOpen={customOpen}
-        onClose={() => setCustomOpen(false)}
-        onSubmitSuccess={() => showNotice('Your cake idea is on its way ✦', 3000)}
       />
     </div>
   );

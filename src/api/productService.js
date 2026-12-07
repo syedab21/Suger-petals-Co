@@ -63,11 +63,10 @@ export async function fetchProducts() {
 }
 
 export async function fetchProductById(id) {
-  if (!isSupabaseConfigured) {
-    return FALLBACK_PRODUCTS.find((p) => p.id === id) || null;
-  }
+  const fallback = FALLBACK_PRODUCTS.find((p) => p.id === id) || null;
+  if (!isSupabaseConfigured) return fallback;
   const { data, error } = await supabase.from('products').select('*').eq('id', id).maybeSingle();
-  if (error || !data) return null;
+  if (error || !data) return fallback;
   return normalizeProduct(data);
 }
 

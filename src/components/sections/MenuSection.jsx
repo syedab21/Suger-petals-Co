@@ -4,7 +4,7 @@ import { Plus, Search } from 'lucide-react';
 import { categories as defaultCategories } from '../../data/products';
 import ProductArt from '../common/ProductArt';
 import CategoryFilter from '../common/CategoryFilter';
-import { EASE, Reveal, SectionHead } from '../common/Reveal';
+import { EASE, SectionHead } from '../common/Reveal';
 
 export default function MenuSection({
   categories = defaultCategories,
@@ -21,31 +21,14 @@ export default function MenuSection({
         <SectionHead
           eyebrow="The Good Stuff"
           lines={[
-            'Pick your',
             <>
-              <i>pleasure.</i>
+              Pick your <i>pleasure.</i>
             </>,
           ]}
         />
-
-        <Reveal className="menu-side" delay={0.15} y={24}>
-          <p>
-            Every bake is a blank canvas for a beautiful moment. Browse the menu, then make it
-            yours.
-          </p>
-          <div className="search-field">
-            <Search size={16} />
-            <input
-              value={query}
-              onChange={(e) => onQueryChange(e.target.value)}
-              placeholder="Search the menu"
-              data-testid="product-search-input"
-            />
-          </div>
-        </Reveal>
       </div>
 
-      <div className="menu-filters">
+      <div className="menu-toolbar">
         <CategoryFilter
           categories={categories}
           active={filter}
@@ -53,6 +36,17 @@ export default function MenuSection({
           layoutId="menu-active-pill"
           testIdPrefix="category-filter"
         />
+
+        <div className="search-field">
+          <Search size={16} aria-hidden="true" />
+          <input
+            value={query}
+            onChange={(e) => onQueryChange(e.target.value)}
+            placeholder="Search the menu"
+            aria-label="Search the menu"
+            data-testid="product-search-input"
+          />
+        </div>
       </div>
 
       <div className="product-grid">
@@ -86,17 +80,14 @@ export default function MenuSection({
                 <h3>{product.name}</h3>
                 <p>{product.description}</p>
               </Link>
-              <button
+              <Link
+                to={`/product/${encodeURIComponent(product.id || product.name)}`}
                 className="add-button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onAddProduct(product);
-                }}
-                aria-label={`Add ${product.name} to tray`}
+                aria-label={`Choose weight for ${product.name}`}
                 data-testid={`add-product-${product.type}`}
               >
                 <Plus size={18} />
-              </button>
+              </Link>
             </div>
             <span className="price">{product.price_formatted || 'Price on request'}</span>
           </motion.article>

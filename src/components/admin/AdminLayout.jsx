@@ -28,8 +28,11 @@ export default function AdminLayout() {
           <NavLink to="/admin" end>
             <LayoutDashboard size={16} /> Dashboard
           </NavLink>
-          <NavLink to="/admin/orders">
+          <NavLink to="/admin/orders" end>
             <ClipboardList size={16} /> Orders &amp; Invoices
+          </NavLink>
+          <NavLink to="/admin/orders/new">
+            <PlusCircle size={16} /> Create Order
           </NavLink>
           <NavLink to="/admin/products" end>
             <Package size={16} /> All Products

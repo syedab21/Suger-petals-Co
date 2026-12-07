@@ -10,6 +10,7 @@ const BENTO_CARDS = [
     title: 'Handcrafted in small batches',
     text: 'Every sponge, ganache, and buttercream swirl is whipped from scratch right before your celebration — never frozen, never rushed.',
     image: '/images/cakes/bride-to-be-two-tier.jpeg',
+    imagePosition: 'center 28%',
   },
   {
     area: 'b',
@@ -28,18 +29,22 @@ const BENTO_CARDS = [
   {
     area: 'd',
     tone: 'terra',
+    layout: 'split',
     icon: <Sparkles size={18} />,
     title: 'Custom themes for every age',
     text: 'From milestone baby cakes and gaming themes to elegant bridal tiers and corporate celebrations.',
     image: '/images/custom/fairy-garden-two-tier.jpeg',
+    imagePosition: 'center 25%',
   },
   {
     area: 'e',
     tone: 'ink',
+    layout: 'split',
     icon: <HeartHandshake size={18} />,
     title: 'Made for moments big & small',
     text: 'Whether it is a 2-tier centerpiece or a single “Sweet as You” bento box, every detail gets our full care.',
     image: '/images/bento/sweet-as-you-heart.jpeg',
+    imagePosition: 'center center',
   },
 ];
 
@@ -60,7 +65,9 @@ export default function WhySection() {
         {BENTO_CARDS.map((card, index) => (
           <motion.article
             key={card.title}
-            className={`fb-bento__card fb-bento__card--${card.tone}`}
+            className={`fb-bento__card fb-bento__card--${card.tone} ${
+              card.layout === 'split' ? 'fb-bento__card--split' : ''
+            }`}
             data-area={card.area}
             initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +77,12 @@ export default function WhySection() {
           >
             {card.image && (
               <div className="fb-bento__media">
-                <img src={card.image} alt={card.title} loading="lazy" />
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  loading="lazy"
+                  style={card.imagePosition ? { objectPosition: card.imagePosition } : undefined}
+                />
               </div>
             )}
             <div className="fb-bento__body">

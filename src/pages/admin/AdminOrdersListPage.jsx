@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { RefreshCw } from 'lucide-react';
+import { Plus, RefreshCw } from 'lucide-react';
 import { fetchOrders, syncUnsyncedLocalOrders } from '../../api/orderService';
 
 export default function AdminOrdersListPage() {
@@ -33,9 +33,14 @@ export default function AdminOrdersListPage() {
           <span className="fb-eyebrow">✦ 2-Step COD Workflow</span>
           <h1>Orders ({orders.length})</h1>
         </div>
-        <button className="fb-btn fb-btn--ghost" onClick={load}>
-          <RefreshCw size={15} /> Refresh &amp; Sync
-        </button>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <Link to="/admin/orders/new" className="fb-btn fb-btn--primary">
+            <Plus size={15} /> Create Order
+          </Link>
+          <button className="fb-btn fb-btn--ghost" onClick={load}>
+            <RefreshCw size={15} /> Refresh &amp; Sync
+          </button>
+        </div>
       </div>
 
       {error && <div className="cod-alert cod-alert--error">{error}</div>}

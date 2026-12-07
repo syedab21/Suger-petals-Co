@@ -12,6 +12,7 @@ import CartDrawer from '../components/overlays/CartDrawer';
 import ToastNotice from '../components/common/ToastNotice';
 
 const DEFAULT_OPTIONS = ['Eggless', 'Egg'];
+const WEIGHT_PRESETS = ['0.5 kg', '1 kg', '1.5 kg', '2 kg', '3 kg', 'Custom'];
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -39,6 +40,10 @@ export default function ProductDetailsPage() {
       : DEFAULT_OPTIONS.map((t) => ({ title: t }));
 
   const [selectedOption, setSelectedOption] = useState(variantRecords[0].title);
+  const [selectedWeight, setSelectedWeight] = useState('1 kg');
+  const [customWeight, setCustomWeight] = useState('');
+  const [occasion, setOccasion] = useState('');
+  const [customName, setCustomName] = useState('');
   const [selectedImage, setSelectedImage] = useState(product?.image || '');
   const [qty, setQty] = useState(1);
   const [cartOpen, setCartOpen] = useState(false);
@@ -60,6 +65,10 @@ export default function ProductDetailsPage() {
             : product.variants[0].title || product.variants[0].name || 'Standard'
           : DEFAULT_OPTIONS[0];
       setSelectedOption(firstTitle);
+      setSelectedWeight('1 kg');
+      setCustomWeight('');
+      setOccasion('');
+      setCustomName('');
       setQty(1);
     }
   }, [product?.id]);
@@ -88,39 +97,47 @@ export default function ProductDetailsPage() {
     }, 120);
   };
 
-  const effectivePriceCents =
-    activeVariant?.sale_price_in_cents ??
-    activeVariant?.price_in_cents ??
-    product?.sale_price_in_cents ??
-    product?.price_in_cents ??
-    0;
+  const resolvedWeight =
+    selectedWeight === 'Custom' ? customWeight.trim() : selectedWeight;
 
   const handleAdd = () => {
     if (!product) return;
+    if (selectedWeight === 'Custom' && !customWeight.trim()) {
+      showNotice('Please enter your preferred weight first');
+      return;
+    }
     addItem(
       {
         ...product,
-        price_in_cents: effectivePriceCents,
+        price_in_cents: 0,
         sale_price_in_cents: null,
         image: activeVariant?.image || product.image,
       },
       qty,
       selectedOption,
+      resolvedWeight,
+      { occasion: occasion.trim(), customName: customName.trim() },
     );
-    showNotice(`${product.title} (${selectedOption}) ×${qty} added to your tray`);
+    showNotice(`${product.title} (${selectedOption} · ${resolvedWeight}) ×${qty} added to your tray`);
   };
 
   const handleBuyNow = () => {
     if (!product) return;
+    if (selectedWeight === 'Custom' && !customWeight.trim()) {
+      showNotice('Please enter your preferred weight first');
+      return;
+    }
     addItem(
       {
         ...product,
-        price_in_cents: effectivePriceCents,
+        price_in_cents: 0,
         sale_price_in_cents: null,
         image: activeVariant?.image || product.image,
       },
       qty,
       selectedOption,
+      resolvedWeight,
+      { occasion: occasion.trim(), customName: customName.trim() },
     );
     navigate('/checkout');
   };
@@ -129,12 +146,7 @@ export default function ProductDetailsPage() {
     ? [...new Set([product.image, ...(product.images || []), ...variantRecords.map((v) => v.image)].filter(Boolean))]
     : [];
 
-  const stock = activeVariant?.inventory_quantity ?? product?.inventory_quantity ?? 10;
-  const inStock = !product?.manage_inventory || stock > 0;
-  const displayPrice = formatMoney(
-    effectivePriceCents,
-    product?.currency || STORE_CONFIG.currency,
-  );
+  const displayPrice = formatMoney(0, product?.currency || STORE_CONFIG.currency);
 
   return (
     <div className="site-shell">
@@ -200,8 +212,7 @@ export default function ProductDetailsPage() {
 
                 <div className="pdp-option-block">
                   <div className="pdp-option-label">
-                    OPTION: <strong>{selectedOption.toUpperCase()}</strong>{' '}
-                    <span>({displayPrice})</span>
+                    OPTION: <strong>{selectedOption.toUpperCase()}</strong>
                   </div>
                   <div className="pdp-option-list">
                     {variantRecords.map((v) => (
@@ -217,14 +228,59 @@ export default function ProductDetailsPage() {
                   </div>
                 </div>
 
-                <div className="pdp-stock">
-                  <span>Availability :</span>
-                  <strong className="pdp-stock__status">
-                    <span className="pdp-stock__dot" /> {inStock ? 'In Stock' : 'Made to Order'}
-                  </strong>
-                  {inStock && stock <= 5 && (
-                    <span className="pdp-stock__low">(Only {stock} left!)</span>
+                <div className="pdp-option-block">
+                  <div className="pdp-option-label">
+                    WEIGHT: <strong>{(resolvedWeight || 'ENTER WEIGHT').toUpperCase()}</strong>
+                  </div>
+                  <div className="pdp-option-list" role="radiogroup" aria-label="Product weight">
+                    {WEIGHT_PRESETS.map((w) => (
+                      <button
+                        key={w}
+                        type="button"
+                        role="radio"
+                        aria-checked={selectedWeight === w}
+                        className={`pdp-option-pill ${selectedWeight === w ? 'is-selected' : ''}`}
+                        onClick={() => setSelectedWeight(w)}
+                        data-testid={`weight-option-${w.replace(/\s+/g, '-')}`}
+                      >
+                        {w}
+                      </button>
+                    ))}
+                  </div>
+                  {selectedWeight === 'Custom' && (
+                    <input
+                      className="pdp-weight-input"
+                      value={customWeight}
+                      onChange={(e) => setCustomWeight(e.target.value)}
+                      placeholder="Enter weight or quantity (e.g. 2.5 kg, Box of 12)"
+                      aria-label="Custom weight"
+                      data-testid="custom-weight-input"
+                    />
                   )}
+                </div>
+
+                <div className="pdp-custom-fields">
+                  <label className="pdp-option-block">
+                    <span className="pdp-option-label">OCCASION</span>
+                    <input
+                      className="pdp-weight-input"
+                      value={occasion}
+                      onChange={(e) => setOccasion(e.target.value)}
+                      placeholder="e.g. Birthday, Anniversary, Bridal"
+                      data-testid="product-occasion-input"
+                    />
+                  </label>
+
+                  <label className="pdp-option-block">
+                    <span className="pdp-option-label">CUSTOM NAME ON CAKE</span>
+                    <input
+                      className="pdp-weight-input"
+                      value={customName}
+                      onChange={(e) => setCustomName(e.target.value)}
+                      placeholder="e.g. HABIBA, Happy Birthday Ali"
+                      data-testid="product-custom-name-input"
+                    />
+                  </label>
                 </div>
 
                 <hr className="pdp-divider" />

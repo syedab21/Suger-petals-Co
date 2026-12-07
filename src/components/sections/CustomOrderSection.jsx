@@ -43,19 +43,19 @@ export default function CustomOrderSection({ onCustomClick }) {
 
   return (
     <section className="custom-section section fb-grain" id="custom" ref={containerRef}>
-      <SectionHead
-        eyebrow="The One-of-a-Kind"
-        lines={[
-          'Your cake,',
-          <>
-            <i>your story.</i>
-          </>,
-        ]}
-        lead="Themed cakes are crafted around your requirements. Additional charges apply depending on the selected theme and customization."
-      />
-
       <div className="fb-process-grid">
-        <div>
+        <div className="fb-process__content">
+          <SectionHead
+            eyebrow="The One-of-a-Kind"
+            lines={[
+              'Your cake,',
+              <>
+                <i>your story.</i>
+              </>,
+            ]}
+            lead="Themed cakes are crafted around your requirements. Additional charges apply depending on the selected theme and customization."
+          />
+
           <ol className="fb-process__list">
             {CUSTOM_STEPS.map((step, i) => {
               const isCurrent = i === active;

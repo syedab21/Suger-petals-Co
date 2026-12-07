@@ -19,6 +19,7 @@ export default function Navbar({ totalItems, menuOpen, onToggleMenu, onOpenCart,
         </button>
 
         <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
+          <button onClick={() => onNavigate('menu')} data-testid="nav-menu-link">The menu</button>
           <NavLink
             to="/shop"
             className={({ isActive }) => `nav-route-link ${isActive ? 'is-active' : ''}`}
@@ -27,10 +28,23 @@ export default function Navbar({ totalItems, menuOpen, onToggleMenu, onOpenCart,
           >
             Shop
           </NavLink>
-          <button onClick={() => onNavigate('menu')} data-testid="nav-menu-link">The menu</button>
           <button onClick={() => onNavigate('story')} data-testid="nav-story-link">Our story</button>
-          <button onClick={() => onNavigate('gallery')} data-testid="nav-gallery-link">Gallery</button>
-          <button onClick={() => onNavigate('custom')} data-testid="nav-custom-link">Custom cakes</button>
+          <NavLink
+            to="/gallery"
+            className={({ isActive }) => `nav-route-link ${isActive ? 'is-active' : ''}`}
+            onClick={() => menuOpen && onToggleMenu()}
+            data-testid="nav-gallery-link"
+          >
+            Gallery
+          </NavLink>
+          <NavLink
+            to="/custom-cakes"
+            className={({ isActive }) => `nav-route-link ${isActive ? 'is-active' : ''}`}
+            onClick={() => menuOpen && onToggleMenu()}
+            data-testid="nav-custom-link"
+          >
+            Custom cakes
+          </NavLink>
         </div>
 
         <div className="nav-actions">

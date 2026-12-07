@@ -46,9 +46,11 @@ export const Reveal = ({ children, delay = 0, y = 40, className, as = 'div', ...
 
 export const SectionHead = ({ eyebrow, lines, lead, align = 'left' }) => (
   <div className={`fb-head fb-head--${align}`}>
-    <Reveal y={16}>
-      <span className="fb-eyebrow">✦ {eyebrow}</span>
-    </Reveal>
+    {eyebrow && (
+      <Reveal y={16}>
+        <span className="fb-eyebrow">✦ {eyebrow}</span>
+      </Reveal>
+    )}
     <h2 className="fb-h2">
       <MaskLines lines={lines} />
     </h2>

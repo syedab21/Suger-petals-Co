@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { galleryCategories, galleryImages } from '../../data/media';
 import CategoryFilter from '../common/CategoryFilter';
-import { EASE, Reveal, SectionHead } from '../common/Reveal';
+import { EASE, SectionHead } from '../common/Reveal';
 
 export default function GallerySection() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -21,18 +21,11 @@ export default function GallerySection() {
         <SectionHead
           eyebrow="From Our Gallery"
           lines={[
-            'Made for',
             <>
-              <i>their moment.</i>
+              Made for <i>their moment.</i>
             </>,
           ]}
         />
-        <Reveal delay={0.15} y={24}>
-          <p className="fb-lead">
-            Every custom cake begins with a feeling. Browse our real bakes across cakes, bento
-            boxes, cupcakes, and custom themes.
-          </p>
-        </Reveal>
       </div>
 
       <div className="gallery-filters">

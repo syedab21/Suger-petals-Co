@@ -67,7 +67,11 @@ export async function createOrder({ customer, items }) {
     items: items.map((item) => ({
       id: item.id,
       name: item.name || item.title,
-      quantity: item.quantity,
+      option: item.option || '',
+      weight: item.weight || '',
+      occasion: item.occasion || '',
+      custom_name: item.custom_name || item.customName || '',
+      quantity: Number(item.quantity || 1),
       price_in_cents: Number(item.price_in_cents || 0),
       price_formatted: formatMoney(
         Number(item.price_in_cents || 0) * Number(item.quantity || 1),
@@ -187,11 +191,35 @@ export async function ensureOrderInDatabase(snapshot) {
   return snapshot;
 }
 
-export async function finalizeOrderDelivery(order, deliveryChargesInCents) {
-  const currency = STORE_CONFIG.currency;
+export function buildPricedOrderPatch(
+  order,
+  deliveryChargesInCents,
+  updatedItems = null,
+  currency = STORE_CONFIG.currency,
+) {
   const deliveryCents = Math.max(0, Math.round(Number(deliveryChargesInCents || 0)));
-  const totalInCents = Number(order.subtotal_in_cents || 0) + deliveryCents;
-  const patch = {
+  const sourceItems = Array.isArray(updatedItems) ? updatedItems : order.items || [];
+  const normalizedItems = sourceItems.map((item) => {
+    const qty = Math.max(1, Number(item.quantity || 1));
+    const unitCents = Math.max(0, Math.round(Number(item.price_in_cents || 0)));
+    return {
+      ...item,
+      quantity: qty,
+      price_in_cents: unitCents,
+      price_formatted: formatMoney(unitCents * qty, currency),
+    };
+  });
+
+  const subtotalInCents = normalizedItems.reduce(
+    (sum, item) => sum + item.price_in_cents * item.quantity,
+    0,
+  );
+  const totalInCents = subtotalInCents + deliveryCents;
+
+  return {
+    items: normalizedItems,
+    subtotal_in_cents: subtotalInCents,
+    subtotal_formatted: formatMoney(subtotalInCents, currency),
     delivery_charges_in_cents: deliveryCents,
     delivery_charges_formatted: formatDeliveryFee(deliveryCents, currency),
     total_in_cents: totalInCents,
@@ -200,7 +228,10 @@ export async function finalizeOrderDelivery(order, deliveryChargesInCents) {
     status: 'invoice_sent',
     invoice_sent_at: new Date().toISOString(),
   };
+}
 
+export async function finalizeOrderDelivery(order, deliveryChargesInCents, updatedItems = null) {
+  const patch = buildPricedOrderPatch(order, deliveryChargesInCents, updatedItems);
   const updated = { ...order, ...patch };
 
   if (!isSupabaseConfigured) {
@@ -218,4 +249,12 @@ export async function finalizeOrderDelivery(order, deliveryChargesInCents) {
   if (error) throw error;
   saveLocalOrder(data, true);
   return data;
+}
+
+export async function createAdminCustomOrder({ customer, items, deliveryChargesInCents }) {
+  const created = await createOrder({ customer, items });
+  if (isSupabaseConfigured && !created.persisted) {
+    throw new Error(created.persistError || 'Unable to save custom order to Supabase.');
+  }
+  return finalizeOrderDelivery(created, deliveryChargesInCents, created.items);
 }

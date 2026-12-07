@@ -8,7 +8,8 @@ export default function AdminLoginPage() {
   const { signIn } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || '/admin';
+  const fromLoc = location.state?.from;
+  const from = fromLoc ? `${fromLoc.pathname}${fromLoc.search || ''}` : '/admin';
 
   const [email, setEmail] = useState(STORE_CONFIG.adminEmail || '');
   const [password, setPassword] = useState('');

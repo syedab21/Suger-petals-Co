@@ -17,6 +17,6 @@ export const supabase = isSupabaseConfigured
 export const STORE_CONFIG = {
   name: import.meta.env.VITE_STORE_NAME || 'Delicious Delight',
   currency: (import.meta.env.VITE_STORE_CURRENCY || 'QAR').toUpperCase(),
-  adminEmail: import.meta.env.VITE_ADMIN_EMAIL || 'admin@deliciousdelight.com',
+  adminEmail: import.meta.env.VITE_ADMIN_EMAIL || 'delicious.delight.qa@gmail.com',
   logoUrl: import.meta.env.VITE_PUBLIC_LOGO_URL || '/images/brand/logo.jpeg',
 };

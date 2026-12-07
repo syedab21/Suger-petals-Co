@@ -8,9 +8,9 @@ export default function StorySection({ onCustomClick }) {
         <SectionHead
           eyebrow="Our Little World"
           lines={[
-            'A home bakery',
+            'Making every .',
             <>
-              with a <i>big</i> heart.
+              Celebration <i> extra</i> special.
             </>,
           ]}
         />
@@ -41,24 +41,21 @@ export default function StorySection({ onCustomClick }) {
         <div>
           <strong>01</strong>
           <span>
-            Fresh,
-            <br />
+            Fresh, <br />
             always
           </span>
         </div>
         <div>
           <strong>02</strong>
           <span>
-            Made
-            <br />
+            Made <br />
             personal
           </span>
         </div>
         <div>
           <strong>03</strong>
           <span>
-            Joy in
-            <br />
+            Joy in <br />
             every bite
           </span>
         </div>

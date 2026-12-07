@@ -1,7 +1,7 @@
 -- ==============================================================================
 -- DELICIOUS DELIGHT — SUPABASE 2-STEP COD E-COMMERCE SCHEMA (IDEMPOTENT)
 -- Run in Supabase Dashboard -> SQL Editor. Safe to re-run.
--- Replace 'admin@deliciousdelight.com' with your real admin auth email.
+-- Replace 'delicious.delight.qa@gmail.com' with your real admin auth email.
 -- ==============================================================================
 
 -- 1. PRODUCTS TABLE ------------------------------------------------------------
@@ -118,15 +118,15 @@ DROP POLICY IF EXISTS "Admin manages products" ON public.products;
 CREATE POLICY "Admin manages products"
   ON public.products FOR ALL
   TO authenticated
-  USING (((select auth.jwt()) ->> 'email') = 'admin@deliciousdelight.com')
-  WITH CHECK (((select auth.jwt()) ->> 'email') = 'admin@deliciousdelight.com');
+  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com')
+  WITH CHECK (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
 
 DROP POLICY IF EXISTS "Admin manages categories" ON public.categories;
 CREATE POLICY "Admin manages categories"
   ON public.categories FOR ALL
   TO authenticated
-  USING (((select auth.jwt()) ->> 'email') = 'admin@deliciousdelight.com')
-  WITH CHECK (((select auth.jwt()) ->> 'email') = 'admin@deliciousdelight.com');
+  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com')
+  WITH CHECK (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
 
 -- Orders: anyone can place a pending order; only admin reads/updates; no browser DELETE
 GRANT INSERT ON public.orders TO anon;
@@ -143,14 +143,14 @@ DROP POLICY IF EXISTS "Admin reads orders" ON public.orders;
 CREATE POLICY "Admin reads orders"
   ON public.orders FOR SELECT
   TO authenticated
-  USING (((select auth.jwt()) ->> 'email') = 'admin@deliciousdelight.com');
+  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
 
 DROP POLICY IF EXISTS "Admin updates orders" ON public.orders;
 CREATE POLICY "Admin updates orders"
   ON public.orders FOR UPDATE
   TO authenticated
-  USING (((select auth.jwt()) ->> 'email') = 'admin@deliciousdelight.com')
-  WITH CHECK (((select auth.jwt()) ->> 'email') = 'admin@deliciousdelight.com');
+  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com')
+  WITH CHECK (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
 
 -- 6. STORAGE BUCKET FOR PRODUCT & CATEGORY IMAGES ------------------------------
 INSERT INTO storage.buckets (id, name, public)
@@ -169,7 +169,7 @@ CREATE POLICY "Admin uploads product images"
   TO authenticated
   WITH CHECK (
     bucket_id = 'product-images'
-    AND ((select auth.jwt()) ->> 'email') = 'admin@deliciousdelight.com'
+    AND ((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com'
   );
 
 DROP POLICY IF EXISTS "Admin deletes product images" ON storage.objects;
@@ -178,7 +178,7 @@ CREATE POLICY "Admin deletes product images"
   TO authenticated
   USING (
     bucket_id = 'product-images'
-    AND ((select auth.jwt()) ->> 'email') = 'admin@deliciousdelight.com'
+    AND ((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com'
   );
 
 -- 7. SEED DEFAULT BAKERY CATEGORIES --------------------------------------------
@@ -191,8 +191,28 @@ VALUES
   ('cat-cookies', 'cookies', 'Cookies', 'Baked golden, buttery', '', false)
 ON CONFLICT (slug) DO NOTHING;
 
--- 8. REALTIME & SCHEMA CACHE REFRESH -------------------------------------------
+-- 8. SEED EXISTING STOREFRONT PRODUCTS (edit prices later in /admin/products) ---
+INSERT INTO public.products (
+  id, title, subtitle, description, price_in_cents, currency, price_formatted, image, category_slug
+)
+VALUES
+  ('dd-cocoa', 'Truffle Chocolate Cake', 'A dark, glossy classic', 'A dark, glossy classic', 0, 'qar', 'Price on request', '/images/cakes/chocolate-heart-truffle.jpeg', 'cakes'),
+  ('dd-pistachio', 'Chocolate Kunafa Pistachio', 'Crisp, creamy, unexpected', 'Crisp, creamy, unexpected', 0, 'qar', 'Price on request', '/images/bento/pistachio-crescent-boxes.jpeg', 'cakes'),
+  ('dd-saffron', 'Rasmalai Cake', 'Cardamom · saffron · cream', 'Cardamom · saffron · cream', 0, 'qar', 'Price on request', '/images/cakes/ivory-floral-pearl.jpeg', 'cakes'),
+  ('dd-biscoff', 'Biscoff Cheesecake', 'Caramel biscuit cloud', 'Caramel biscuit cloud', 0, 'qar', 'Price on request', '', 'cakes'),
+  ('dd-bento', 'Bento Cakes — All Types', 'Small cake, big feeling', 'Small cake, big feeling', 0, 'qar', 'Price on request', '/images/bento/sweet-as-you-heart.jpeg', 'bento'),
+  ('dd-cupcake', 'Cupcakes', 'Little celebrations', 'Little celebrations', 0, 'qar', 'Price on request', '/images/cupcakes/blue-gold-floral-dozen.jpeg', 'cupcakes'),
+  ('dd-brownie', 'Brownies', 'Warm, fudgy squares', 'Warm, fudgy squares', 0, 'qar', 'Price on request', '', 'brownies'),
+  ('dd-cookie', 'Delicious Butter Cookies', 'Baked golden, buttery', 'Baked golden, buttery', 0, 'qar', 'Price on request', '', 'cookies'),
+  ('dd-opera', 'Opera Cake', 'Layers worth lingering over', 'Layers worth lingering over', 0, 'qar', 'Price on request', '', 'cakes'),
+  ('dd-hazelnut', 'Ferrero Rocher Cake', 'Hazelnut, chocolate, more', 'Hazelnut, chocolate, more', 0, 'qar', 'Price on request', '', 'cakes'),
+  ('dd-berry', 'Strawberry Berry Cake', 'Bright berries, soft sponge', 'Bright berries, soft sponge', 0, 'qar', 'Price on request', '/images/cakes/pink-pleated-floral.jpeg', 'cakes'),
+  ('dd-custom', 'Custom Themed Cakes', 'Made around your story', 'Made around your story', 0, 'qar', 'Price on request', '/images/custom/fairy-garden-two-tier.jpeg', 'bento')
+ON CONFLICT (id) DO NOTHING;
+
+-- 9. REALTIME & SCHEMA CACHE REFRESH -------------------------------------------
 -- Enable Realtime on products (also verify in Supabase Dashboard -> Replication):
 -- ALTER PUBLICATION supabase_realtime ADD TABLE public.products;
 
 NOTIFY pgrst, 'reload schema';
+

@@ -13,6 +13,9 @@ const EMAILJS_CFG = {
   serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim(),
   adminTemplateId: import.meta.env.VITE_EMAILJS_ADMIN_TEMPLATE_ID?.trim(),
   customerTemplateId: import.meta.env.VITE_EMAILJS_CUSTOMER_TEMPLATE_ID?.trim(),
+  orderReceivedTemplateId:
+    import.meta.env.VITE_EMAILJS_ORDER_RECEIVED_TEMPLATE_ID?.trim() ||
+    import.meta.env.VITE_EMAILJS_CUSTOMER_TEMPLATE_ID?.trim(),
   publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim(),
 };
 
@@ -22,16 +25,24 @@ export const isEmailJsConfigured = Boolean(
 
 function buildItemsHtml(items, currency) {
   const rows = (items || [])
-    .map(
-      (item) =>
-        `<tr><td style="padding:8px 0;border-bottom:1px solid #C69753;">${escapeHtml(
-          item.name || item.title,
-        )}</td><td style="padding:8px;text-align:center;border-bottom:1px solid #C69753;">${escapeHtml(
-          item.quantity,
-        )}</td><td style="padding:8px 0;text-align:right;border-bottom:1px solid #C69753;">${escapeHtml(
-          item.price_formatted || formatMoney((item.price_in_cents || 0) * item.quantity, currency),
-        )}</td></tr>`,
-    )
+    .map((item) => {
+      const name = item.name || item.title || '';
+      const extras = [
+        item.weight && !name.includes(item.weight) ? `Weight: ${item.weight}` : '',
+        item.occasion && !name.includes(item.occasion) ? `Occasion: ${item.occasion}` : '',
+        item.custom_name && !name.includes(item.custom_name) ? `Name: ${item.custom_name}` : '',
+      ].filter(Boolean);
+      const extraLine = extras.length
+        ? `<div style="font-size:12px;color:#8E8657;margin-top:3px;">${escapeHtml(extras.join(' · '))}</div>`
+        : '';
+      return `<tr><td style="padding:8px 0;border-bottom:1px solid #C69753;">${escapeHtml(
+        name,
+      )}${extraLine}</td><td style="padding:8px;text-align:center;border-bottom:1px solid #C69753;">${escapeHtml(
+        item.quantity,
+      )}</td><td style="padding:8px 0;text-align:right;border-bottom:1px solid #C69753;">${escapeHtml(
+        item.price_formatted || formatMoney((item.price_in_cents || 0) * item.quantity, currency),
+      )}</td></tr>`;
+    })
     .join('');
 
   return minifyHtml(
@@ -61,7 +72,8 @@ function buildEmailParams(order, mode) {
   const reviewUrl = `${origin}/admin/orders/${encodeURIComponent(order.ref)}?token=${encodeURIComponent(
     order.admin_review_token || '',
   )}&data=${encoded}`;
-  const printUrl = `${origin}/success?ref=${encodeURIComponent(order.ref)}&data=${encoded}&print=1`;
+  const summaryUrl = `${origin}/success?ref=${encodeURIComponent(order.ref)}&data=${encoded}`;
+  const printUrl = `${summaryUrl}&print=1`;
 
   const itemsHtml = buildItemsHtml(order.items, currency);
   const customerHtml = buildCustomerHtml(order.customer);
@@ -71,20 +83,46 @@ function buildEmailParams(order, mode) {
     formatDeliveryFee(order.delivery_charges_in_cents, currency);
   const total = order.total_formatted || formatMoney(order.total_in_cents, currency);
 
+  const isAdmin = mode === 'admin_alert';
+  const isReceived = mode === 'order_received';
   const isInvoice = mode === 'customer_invoice';
-  const heading = isInvoice ? 'Official Customer Invoice' : 'New COD Order — Action Required';
-  const ctaUrl = isInvoice ? printUrl : reviewUrl;
+
+  const heading = isInvoice
+    ? 'Order Confirmed & Official Invoice'
+    : isReceived
+      ? 'Order Request Received'
+      : 'New COD Order — Action Required';
+
+  const subject = isInvoice
+    ? `Order Confirmed & Official Invoice — ${order.ref}`
+    : isReceived
+      ? `Order Request Received — ${order.ref}`
+      : `New Order Received — ${order.ref}`;
+
+  const statusMessage = isInvoice
+    ? 'Great news! Your order has been approved and confirmed. Please find your official invoice below.'
+    : isReceived
+      ? 'Thank you for ordering with us! We have received your order request and will confirm pricing, delivery, and send your official invoice shortly.'
+      : 'A new customer order has been submitted. Review the items & weights, set prices and delivery fee, and send the official invoice.';
+
+  const ctaUrl = isInvoice ? printUrl : isReceived ? summaryUrl : reviewUrl;
   const ctaLabel = isInvoice
     ? 'View & Print Official Order Invoice'
-    : 'Review Order & Set Delivery Fee';
+    : isReceived
+      ? 'View Your Order Summary'
+      : 'Review Order, Set Prices & Send Invoice';
 
-  const paymentHtml = minifyHtml(
-    `<div style="font-family:sans-serif;font-size:14px;color:#756645;line-height:1.8;">Subtotal: <strong>${escapeHtml(
-      subtotal,
-    )}</strong><br/>Delivery Charges: <strong>${escapeHtml(
-      delivery,
-    )}</strong><br/>Total (COD): <strong style="color:#BB7352;">${escapeHtml(total)}</strong></div>`,
-  );
+  const paymentHtml = isReceived
+    ? minifyHtml(
+        `<div style="font-family:sans-serif;font-size:14px;color:#756645;line-height:1.8;">Status: <strong style="color:#BB7352;">Pending Bakery Confirmation</strong><br/>Product &amp; Delivery Pricing: <strong>To be confirmed in your official invoice</strong></div>`,
+      )
+    : minifyHtml(
+        `<div style="font-family:sans-serif;font-size:14px;color:#756645;line-height:1.8;">Subtotal: <strong>${escapeHtml(
+          subtotal,
+        )}</strong><br/>Delivery Charges: <strong>${escapeHtml(
+          delivery,
+        )}</strong><br/>Total (COD): <strong style="color:#BB7352;">${escapeHtml(total)}</strong></div>`,
+      );
 
   const buttonHtml = minifyHtml(
     `<a href="${escapeHtml(
@@ -97,19 +135,28 @@ function buildEmailParams(order, mode) {
   const invoiceHtml = minifyHtml(
     `<div style="background:#F2EBDF;padding:24px;border-radius:16px;font-family:sans-serif;color:#756645;"><h2 style="margin:0 0 8px;color:#756645;">${escapeHtml(
       STORE_CONFIG.name,
-    )} — ${escapeHtml(heading)}</h2><p style="margin:0 0 16px;">Order Ref: <strong>${escapeHtml(
+    )} — ${escapeHtml(heading)}</h2><p style="margin:0 0 10px;">Order Ref: <strong>${escapeHtml(
       order.ref,
-    )}</strong></p>${customerHtml}<div style="margin:18px 0;">${itemsHtml}</div><div style="margin:18px 0;">${paymentHtml}</div><div style="margin-top:20px;">${buttonHtml}</div></div>`,
+    )}</strong></p><p style="margin:0 0 16px;line-height:1.5;">${escapeHtml(
+      statusMessage,
+    )}</p>${customerHtml}<div style="margin:18px 0;">${itemsHtml}</div><div style="margin:18px 0;">${paymentHtml}</div><div style="margin-top:20px;">${buttonHtml}</div></div>`,
   );
 
   const plainItems = (order.items || [])
     .map((i) => `${i.name || i.title} x${i.quantity}`)
     .join(', ');
 
+  const toEmail = String(isAdmin ? STORE_CONFIG.adminEmail : order.customer?.email || '').trim();
+  const replyTo = String(isAdmin ? order.customer?.email || '' : STORE_CONFIG.adminEmail || '').trim();
+
   return ensureEmailPayloadLimit({
-    to_email: isInvoice ? order.customer?.email : STORE_CONFIG.adminEmail,
-    to_name: isInvoice ? order.customer?.name : `${STORE_CONFIG.name} Admin`,
-    reply_to: isInvoice ? STORE_CONFIG.adminEmail : order.customer?.email,
+    to_email: toEmail,
+    email: toEmail,
+    to_name: isAdmin ? `${STORE_CONFIG.name} Admin` : order.customer?.name || '',
+    reply_to: replyTo,
+    email_subject: subject,
+    email_heading: heading,
+    status_message: statusMessage,
     order_ref: order.ref,
     order_date: new Date(order.created_at || Date.now()).toLocaleDateString(),
     order_items: plainItems,
@@ -139,9 +186,12 @@ function buildEmailParams(order, mode) {
   });
 }
 
-async function sendWithTimeout(templateId, params, timeoutMs = 8000) {
+async function sendWithTimeout(templateId, params, timeoutMs = 15000) {
   if (!isEmailJsConfigured || !templateId) {
     return { sent: false, skipped: true, reason: 'EmailJS environment variables not configured' };
+  }
+  if (!params?.to_email) {
+    return { sent: false, skipped: true, reason: 'Recipient email address is missing' };
   }
   const timer = new Promise((_, reject) =>
     setTimeout(() => reject(new Error('EmailJS request timed out')), timeoutMs),
@@ -153,14 +203,21 @@ async function sendWithTimeout(templateId, params, timeoutMs = 8000) {
     ]);
     return { sent: true, skipped: false };
   } catch (err) {
-    console.warn('[EmailJS] Send failed (non-fatal):', err?.message || err);
-    return { sent: false, skipped: false, reason: err?.message || 'EmailJS send error' };
+    const detail = err?.text || err?.message || String(err);
+    const reason = err?.status ? `EmailJS ${err.status}: ${detail}` : detail;
+    console.warn('[EmailJS] Send failed (non-fatal):', reason, err);
+    return { sent: false, skipped: false, reason };
   }
 }
 
 export function sendAdminOrderAlert(order) {
   const params = buildEmailParams(order, 'admin_alert');
   return sendWithTimeout(EMAILJS_CFG.adminTemplateId, params);
+}
+
+export function sendCustomerOrderReceivedEmail(order) {
+  const params = buildEmailParams(order, 'order_received');
+  return sendWithTimeout(EMAILJS_CFG.orderReceivedTemplateId, params);
 }
 
 export function sendCustomerInvoiceEmail(order) {

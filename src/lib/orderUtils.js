@@ -38,6 +38,10 @@ export function stripHeavyFields(order) {
     items: (order.items || []).map((item) => ({
       id: item.id,
       name: item.name || item.title,
+      option: item.option || '',
+      weight: item.weight || '',
+      occasion: item.occasion || '',
+      custom_name: item.custom_name || item.customName || '',
       quantity: item.quantity,
       price_in_cents: item.price_in_cents || 0,
       price_formatted: item.price_formatted || formatMoney(item.price_in_cents || 0),

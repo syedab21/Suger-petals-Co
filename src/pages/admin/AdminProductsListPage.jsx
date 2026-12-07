@@ -37,8 +37,6 @@ export default function AdminProductsListPage() {
             <tr>
               <th>Product</th>
               <th>Category</th>
-              <th>Price</th>
-              <th>Stock</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -53,8 +51,6 @@ export default function AdminProductsListPage() {
                   </div>
                 </td>
                 <td>{p.category}</td>
-                <td>{p.price_formatted}</td>
-                <td>{p.inventory_quantity}</td>
                 <td className="admin-row-actions">
                   <Link to={`/admin/products/${p.id}/edit`} className="admin-icon-btn" aria-label={`Edit ${p.title}`}>
                     <Pencil size={15} />

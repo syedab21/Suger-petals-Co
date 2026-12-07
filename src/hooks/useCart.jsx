@@ -15,6 +15,22 @@ function readStoredCart() {
   }
 }
 
+function buildItemDisplayName(baseName, option, weight, occasion, customName) {
+  const parts = [
+    option,
+    weight,
+    occasion ? `Occasion: ${occasion}` : '',
+    customName ? `Name: ${customName}` : '',
+  ].filter((v) => v && String(v).trim());
+  return parts.length ? `${baseName} (${parts.join(' · ')})` : baseName;
+}
+
+function buildCartKey(idOrName, option, weight, occasion, customName) {
+  return [idOrName, option || '', weight || '', occasion || '', customName || '']
+    .filter(Boolean)
+    .join('__');
+}
+
 export function CartProvider({ children }) {
   const { products } = useProducts();
   const [rawItems, setRawItems] = useState(() => readStoredCart());
@@ -27,21 +43,36 @@ export function CartProvider({ children }) {
     }
   }, [rawItems]);
 
-  // Live-hydrate prices, images, and titles from ProductContext while preserving chosen option
+  // Live-hydrate images and titles from ProductContext while preserving chosen option, weight, occasion & custom name
   const items = useMemo(
     () =>
       rawItems.map((entry) => {
-        const live = products.find((p) => p.id === entry.id || p.title === entry.name);
+        const live = products.find(
+          (p) => p.id === entry.id || p.title === entry.baseName || p.title === entry.name,
+        );
         if (!live) return entry;
         const unitPrice = live.sale_price_in_cents ?? live.price_in_cents ?? 0;
         const baseName = live.title || live.name;
-        const displayName = entry.option ? `${baseName} (${entry.option})` : baseName;
+        const occasion = entry.occasion || '';
+        const customName = entry.custom_name || entry.customName || '';
+        const displayName = buildItemDisplayName(
+          baseName,
+          entry.option,
+          entry.weight,
+          occasion,
+          customName,
+        );
         return {
           ...entry,
-          cartKey: entry.cartKey || (entry.option ? `${live.id}__${entry.option}` : live.id),
+          cartKey:
+            entry.cartKey ||
+            buildCartKey(live.id, entry.option, entry.weight, occasion, customName),
           id: live.id,
+          baseName,
           name: displayName,
           title: displayName,
+          occasion,
+          custom_name: customName,
           image: live.image || entry.image || '',
           type: live.type || entry.type,
           price_in_cents: unitPrice,
@@ -51,11 +82,27 @@ export function CartProvider({ children }) {
     [rawItems, products],
   );
 
-  const addItem = (product, qty = 1, option = '') => {
+  const addItem = (product, qty = 1, option = '', weight = '', meta = {}) => {
     const unitPrice = product.sale_price_in_cents ?? product.price_in_cents ?? 0;
     const baseName = product.title || product.name;
-    const displayName = option ? `${baseName} (${option})` : baseName;
-    const key = option ? `${product.id || baseName}__${option}` : product.id || baseName;
+    const cleanOption = String(option || '').trim();
+    const cleanWeight = String(weight || '').trim();
+    const cleanOccasion = String(meta?.occasion || '').trim();
+    const cleanCustomName = String(meta?.customName || meta?.custom_name || '').trim();
+    const displayName = buildItemDisplayName(
+      baseName,
+      cleanOption,
+      cleanWeight,
+      cleanOccasion,
+      cleanCustomName,
+    );
+    const key = buildCartKey(
+      product.id || baseName,
+      cleanOption,
+      cleanWeight,
+      cleanOccasion,
+      cleanCustomName,
+    );
     const addQty = Math.max(1, Number(qty || 1));
 
     setRawItems((old) => {
@@ -70,9 +117,13 @@ export function CartProvider({ children }) {
         {
           cartKey: key,
           id: product.id || baseName,
+          baseName,
           name: displayName,
           title: displayName,
-          option,
+          option: cleanOption,
+          weight: cleanWeight,
+          occasion: cleanOccasion,
+          custom_name: cleanCustomName,
           type: product.type || product.category_slug || 'cakes',
           image: product.image || '',
           price_in_cents: unitPrice,
