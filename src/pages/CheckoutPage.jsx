@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, ShieldCheck, User } from 'lucide-react';
 import { useCart } from '../hooks/useCart';
 import { createOrder } from '../api/orderService';
-import { sendAdminOrderAlert, sendCustomerOrderReceivedEmail } from '../lib/emailTemplates';
+import { sendAdminOrderAlert } from '../lib/emailTemplates';
 import { encodeOrderPayload } from '../lib/orderUtils';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
@@ -57,10 +57,7 @@ export default function CheckoutPage() {
         return;
       }
 
-      await Promise.all([
-        sendAdminOrderAlert(result),
-        sendCustomerOrderReceivedEmail(result),
-      ]);
+      await sendAdminOrderAlert(result);
 
       clearCart();
       const snapshot = encodeOrderPayload(result);

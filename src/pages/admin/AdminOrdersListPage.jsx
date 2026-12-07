@@ -1,12 +1,28 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, RefreshCw } from 'lucide-react';
-import { fetchOrders, syncUnsyncedLocalOrders } from '../../api/orderService';
+import { Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { deleteOrder, fetchOrders, syncUnsyncedLocalOrders } from '../../api/orderService';
 
 export default function AdminOrdersListPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [deletingRef, setDeletingRef] = useState('');
   const [error, setError] = useState('');
+
+  const handleDelete = async (order) => {
+    const ref = order.ref || order.id;
+    if (!window.confirm(`Delete order/invoice ${ref}? This cannot be undone.`)) return;
+    setDeletingRef(ref);
+    setError('');
+    try {
+      await deleteOrder(ref);
+      setOrders((prev) => prev.filter((o) => o.ref !== ref && o.id !== ref));
+    } catch (err) {
+      setError(err?.message || `Unable to delete order ${ref}.`);
+    } finally {
+      setDeletingRef('');
+    }
+  };
 
   const load = async () => {
     setLoading(true);
@@ -80,9 +96,21 @@ export default function AdminOrdersListPage() {
                   <td>{o.delivery_charges_formatted || 'Pending'}</td>
                   <td>{o.total_formatted || o.subtotal_formatted}</td>
                   <td>
-                    <Link to={`/admin/orders/${o.ref}`} className="admin-link">
-                      Review →
-                    </Link>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'flex-end' }}>
+                      <Link to={`/admin/orders/${o.ref}`} className="admin-link">
+                        Review →
+                      </Link>
+                      <button
+                        type="button"
+                        className="admin-icon-btn"
+                        aria-label={`Delete order ${o.ref}`}
+                        title={`Delete ${o.ref}`}
+                        disabled={deletingRef === o.ref}
+                        onClick={() => handleDelete(o)}
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

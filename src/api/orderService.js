@@ -258,3 +258,29 @@ export async function createAdminCustomOrder({ customer, items, deliveryChargesI
   }
   return finalizeOrderDelivery(created, deliveryChargesInCents, created.items);
 }
+
+function removeLocalOrder(orderIdOrRef) {
+  try {
+    const clean = sanitizeRef(orderIdOrRef);
+    const remaining = readLocalOrders().filter((o) => o.id !== clean && o.ref !== clean);
+    localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(remaining));
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
+export async function deleteOrder(orderIdOrRef) {
+  const clean = sanitizeRef(orderIdOrRef);
+  if (!clean) throw new Error('Invalid order reference.');
+
+  if (isSupabaseConfigured) {
+    const { error } = await supabase
+      .from('orders')
+      .delete()
+      .or(`id.eq.${clean},ref.eq.${clean}`);
+    if (error) throw error;
+  }
+
+  removeLocalOrder(clean);
+  return { deleted: true, ref: clean };
+}

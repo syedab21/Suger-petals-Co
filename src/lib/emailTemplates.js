@@ -65,15 +65,22 @@ function buildCustomerHtml(customer) {
   );
 }
 
-function buildEmailParams(order, mode) {
+function resolveAbsoluteUrl(url, origin) {
+  const clean = String(url || '').trim();
+  if (!clean) return '';
+  if (/^https?:\/\//i.test(clean)) return clean;
+  if (!origin) return clean;
+  return `${origin}${clean.startsWith('/') ? '' : '/'}${clean}`;
+}
+
+export function buildEmailParams(order, mode) {
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const currency = STORE_CONFIG.currency;
   const encoded = encodeOrderPayload(order);
-  const reviewUrl = `${origin}/admin/orders/${encodeURIComponent(order.ref)}?token=${encodeURIComponent(
-    order.admin_review_token || '',
-  )}&data=${encoded}`;
+  const reviewUrl = `${origin}/admin/orders/${encodeURIComponent(order.ref)}`;
   const summaryUrl = `${origin}/success?ref=${encodeURIComponent(order.ref)}&data=${encoded}`;
   const printUrl = `${summaryUrl}&print=1`;
+  const logoUrl = resolveAbsoluteUrl(STORE_CONFIG.logoUrl, origin);
 
   const itemsHtml = buildItemsHtml(order.items, currency);
   const customerHtml = buildCustomerHtml(order.customer);
@@ -87,64 +94,82 @@ function buildEmailParams(order, mode) {
   const isReceived = mode === 'order_received';
   const isInvoice = mode === 'customer_invoice';
 
+  const customerName = String(order.customer?.name || 'Customer').trim();
+
   const heading = isInvoice
-    ? 'Order Confirmed & Official Invoice'
+    ? 'Your Order is Confirmed'
     : isReceived
       ? 'Order Request Received'
-      : 'New COD Order — Action Required';
+      : 'New Bakery Order Received';
 
   const subject = isInvoice
-    ? `Order Confirmed & Official Invoice — ${order.ref}`
+    ? `Your ${STORE_CONFIG.name} order ${order.ref} is confirmed`
     : isReceived
-      ? `Order Request Received — ${order.ref}`
-      : `New Order Received — ${order.ref}`;
+      ? `We received your ${STORE_CONFIG.name} order ${order.ref}`
+      : `New order ${order.ref} from ${customerName}`;
 
   const statusMessage = isInvoice
-    ? 'Great news! Your order has been approved and confirmed. Please find your official invoice below.'
+    ? `Hi ${customerName}, your order is confirmed and scheduled with our kitchen. Here is your itemized order summary and delivery total.`
     : isReceived
-      ? 'Thank you for ordering with us! We have received your order request and will confirm pricing, delivery, and send your official invoice shortly.'
-      : 'A new customer order has been submitted. Review the items & weights, set prices and delivery fee, and send the official invoice.';
+      ? `Hi ${customerName}, thank you for ordering with ${STORE_CONFIG.name}. We will review your order and follow up with your confirmed total shortly.`
+      : `A new customer order has been placed by ${customerName}. Open the admin panel to confirm pricing and send the customer invoice.`;
 
   const ctaUrl = isInvoice ? printUrl : isReceived ? summaryUrl : reviewUrl;
   const ctaLabel = isInvoice
-    ? 'View & Print Official Order Invoice'
+    ? 'View Printable Invoice'
     : isReceived
-      ? 'View Your Order Summary'
-      : 'Review Order, Set Prices & Send Invoice';
+      ? 'View Order Summary'
+      : 'Open Order in Admin';
 
   const paymentHtml = isReceived
     ? minifyHtml(
-        `<div style="font-family:sans-serif;font-size:14px;color:#756645;line-height:1.8;">Status: <strong style="color:#BB7352;">Pending Bakery Confirmation</strong><br/>Product &amp; Delivery Pricing: <strong>To be confirmed in your official invoice</strong></div>`,
+        `<div style="font-family:sans-serif;font-size:14px;color:#756645;line-height:1.8;">Status: <strong style="color:#BB7352;">Pending Bakery Confirmation</strong><br/>Delivery Charges: <strong>To be confirmed</strong></div>`,
       )
     : minifyHtml(
         `<div style="font-family:sans-serif;font-size:14px;color:#756645;line-height:1.8;">Subtotal: <strong>${escapeHtml(
           subtotal,
-        )}</strong><br/>Delivery Charges: <strong>${escapeHtml(
+        )}</strong><br/>Delivery: <strong>${escapeHtml(
           delivery,
-        )}</strong><br/>Total (COD): <strong style="color:#BB7352;">${escapeHtml(total)}</strong></div>`,
+        )}</strong><br/>Total Due on Delivery: <strong style="color:#BB7352;">${escapeHtml(total)}</strong></div>`,
       );
 
   const buttonHtml = minifyHtml(
     `<a href="${escapeHtml(
       ctaUrl,
-    )}" style="display:inline-block;padding:12px 22px;background:#BB7352;color:#F2EBDF;text-decoration:none;border-radius:999px;font-weight:700;font-family:sans-serif;">${escapeHtml(
+    )}" style="display:inline-block;padding:11px 20px;background:#756645;color:#F2EBDF;text-decoration:none;border-radius:8px;font-weight:600;font-family:sans-serif;font-size:14px;">${escapeHtml(
       ctaLabel,
     )}</a>`,
   );
 
-  const invoiceHtml = minifyHtml(
-    `<div style="background:#F2EBDF;padding:24px;border-radius:16px;font-family:sans-serif;color:#756645;"><h2 style="margin:0 0 8px;color:#756645;">${escapeHtml(
+  const footerHtml = minifyHtml(
+    `<p style="margin:20px 0 0;padding-top:14px;border-top:1px solid #C69753;font-size:12px;color:#8E8657;line-height:1.5;">${escapeHtml(
       STORE_CONFIG.name,
-    )} — ${escapeHtml(heading)}</h2><p style="margin:0 0 10px;">Order Ref: <strong>${escapeHtml(
+    )} · Doha, Qatar<br/>Questions about your order? Reply directly to ${escapeHtml(
+      STORE_CONFIG.adminEmail,
+    )}.</p>`,
+  );
+
+  const invoiceHtml = minifyHtml(
+    `<div style="background:#F2EBDF;padding:24px;border-radius:12px;font-family:sans-serif;color:#756645;max-width:600px;"><h2 style="margin:0 0 8px;color:#756645;font-size:20px;">${escapeHtml(
+      STORE_CONFIG.name,
+    )}: ${escapeHtml(heading)}</h2><p style="margin:0 0 10px;font-size:14px;">Order Reference: <strong>${escapeHtml(
       order.ref,
-    )}</strong></p><p style="margin:0 0 16px;line-height:1.5;">${escapeHtml(
+    )}</strong></p><p style="margin:0 0 16px;font-size:14px;line-height:1.6;">${escapeHtml(
       statusMessage,
-    )}</p>${customerHtml}<div style="margin:18px 0;">${itemsHtml}</div><div style="margin:18px 0;">${paymentHtml}</div><div style="margin-top:20px;">${buttonHtml}</div></div>`,
+    )}</p>${customerHtml}<div style="margin:18px 0;">${itemsHtml}</div><div style="margin:18px 0;">${paymentHtml}</div><div style="margin-top:20px;">${buttonHtml}</div>${footerHtml}</div>`,
   );
 
   const plainItems = (order.items || [])
     .map((i) => `${i.name || i.title} x${i.quantity}`)
     .join(', ');
+
+  const plainSummary = [
+    `${STORE_CONFIG.name} - ${heading}`,
+    `Order Ref: ${order.ref}`,
+    `Items: ${plainItems}`,
+    `Subtotal: ${subtotal} | Delivery: ${delivery} | Total: ${total}`,
+    `View online: ${ctaUrl}`,
+  ].join('\n');
 
   const toEmail = String(isAdmin ? STORE_CONFIG.adminEmail : order.customer?.email || '').trim();
   const replyTo = String(isAdmin ? order.customer?.email || '' : STORE_CONFIG.adminEmail || '').trim();
@@ -152,11 +177,12 @@ function buildEmailParams(order, mode) {
   return ensureEmailPayloadLimit({
     to_email: toEmail,
     email: toEmail,
-    to_name: isAdmin ? `${STORE_CONFIG.name} Admin` : order.customer?.name || '',
+    to_name: isAdmin ? `${STORE_CONFIG.name} Admin` : customerName,
     reply_to: replyTo,
     email_subject: subject,
     email_heading: heading,
     status_message: statusMessage,
+    plain_summary: plainSummary,
     order_ref: order.ref,
     order_date: new Date(order.created_at || Date.now()).toLocaleDateString(),
     order_items: plainItems,
@@ -165,7 +191,7 @@ function buildEmailParams(order, mode) {
     order_total: total,
     final_amount: total,
     item_count: String((order.items || []).reduce((s, i) => s + Number(i.quantity || 0), 0)),
-    customer_name: order.customer?.name || '',
+    customer_name: customerName,
     customer_email: order.customer?.email || '',
     customer_phone: order.customer?.phone || '',
     delivery_address: order.customer?.address || '',
@@ -174,7 +200,7 @@ function buildEmailParams(order, mode) {
     gift_note: order.customer?.note || '',
     store_name: STORE_CONFIG.name,
     store_email: STORE_CONFIG.adminEmail,
-    store_logo: STORE_CONFIG.logoUrl,
+    store_logo: logoUrl,
     review_url: reviewUrl,
     print_url: printUrl,
     invoice_url: printUrl,

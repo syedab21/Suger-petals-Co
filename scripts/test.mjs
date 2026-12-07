@@ -98,4 +98,14 @@ test('palette: strictly only the 5 brand hex colors across src/, index.html, and
   }
 });
 
+test('checkout sends only admin alert and admin can delete orders in schema', () => {
+  const checkoutSrc = fs.readFileSync('src/pages/CheckoutPage.jsx', 'utf8');
+  assert.ok(checkoutSrc.includes('sendAdminOrderAlert'));
+  assert.ok(!checkoutSrc.includes('sendCustomerOrderReceivedEmail'));
+
+  const schemaSql = fs.readFileSync('supabase/schema.sql', 'utf8');
+  assert.ok(schemaSql.includes('Admin deletes orders'));
+  assert.ok(schemaSql.includes('GRANT SELECT, INSERT, UPDATE, DELETE ON public.orders TO authenticated'));
+});
+
 console.log(`\nAll ${passed} tests passed!`);

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Printer, Send } from 'lucide-react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, Printer, Send, Trash2 } from 'lucide-react';
 import {
+  deleteOrder,
   ensureOrderInDatabase,
   fetchOrderByRef,
   finalizeOrderDelivery,
@@ -24,6 +25,7 @@ const DELIVERY_PRESETS = [
 
 export default function AdminOrderReviewPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const encoded = params.get('data');
 
@@ -32,6 +34,7 @@ export default function AdminOrderReviewPage() {
   const [itemPricesQar, setItemPricesQar] = useState([]);
   const [deliveryQar, setDeliveryQar] = useState('25');
   const [submitting, setSubmitting] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [error, setError] = useState('');
 
@@ -111,6 +114,20 @@ export default function AdminOrderReviewPage() {
     }
   };
 
+  const handleDeleteOrder = async () => {
+    if (!order) return;
+    if (!window.confirm(`Delete order/invoice ${order.ref}? This cannot be undone.`)) return;
+    setDeleting(true);
+    setError('');
+    try {
+      await deleteOrder(order.ref || order.id);
+      navigate('/admin/orders', { replace: true });
+    } catch (err) {
+      setError(err?.message || 'Failed to delete order.');
+      setDeleting(false);
+    }
+  };
+
   if (loading) return <div className="cod-card">Loading order…</div>;
   if (!order) {
     return (
@@ -136,11 +153,21 @@ export default function AdminOrderReviewPage() {
           </Link>
           <h1>Review Order {order.ref}</h1>
         </div>
-        {order.status === 'invoice_sent' && (
-          <Link to={printableUrl} target="_blank" className="fb-btn fb-btn--ghost">
-            <Printer size={15} /> Printable Invoice
-          </Link>
-        )}
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {order.status === 'invoice_sent' && (
+            <Link to={printableUrl} target="_blank" className="fb-btn fb-btn--ghost">
+              <Printer size={15} /> Printable Invoice
+            </Link>
+          )}
+          <button
+            type="button"
+            className="fb-btn fb-btn--ghost"
+            onClick={handleDeleteOrder}
+            disabled={deleting}
+          >
+            <Trash2 size={15} /> {deleting ? 'Deleting…' : 'Delete Invoice'}
+          </button>
+        </div>
       </div>
 
       {error && <div className="cod-alert cod-alert--error">{error}</div>}

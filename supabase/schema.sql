@@ -128,9 +128,9 @@ CREATE POLICY "Admin manages categories"
   USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com')
   WITH CHECK (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
 
--- Orders: anyone can place a pending order; only admin reads/updates; no browser DELETE
+-- Orders: anyone can place a pending order; only admin reads/updates/deletes
 GRANT INSERT ON public.orders TO anon;
-GRANT SELECT, INSERT, UPDATE ON public.orders TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.orders TO authenticated;
 GRANT ALL ON public.orders TO service_role;
 
 DROP POLICY IF EXISTS "Customers can create orders" ON public.orders;
@@ -151,6 +151,12 @@ CREATE POLICY "Admin updates orders"
   TO authenticated
   USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com')
   WITH CHECK (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
+
+DROP POLICY IF EXISTS "Admin deletes orders" ON public.orders;
+CREATE POLICY "Admin deletes orders"
+  ON public.orders FOR DELETE
+  TO authenticated
+  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
 
 -- 6. STORAGE BUCKET FOR PRODUCT & CATEGORY IMAGES ------------------------------
 INSERT INTO storage.buckets (id, name, public)
