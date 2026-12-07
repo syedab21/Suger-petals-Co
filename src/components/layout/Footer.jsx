@@ -66,11 +66,11 @@ export default function Footer() {
           <ul className="footer-list footer-list--contact">
             <li>
               <Mail size={15} aria-hidden="true" />
-              <span>Add your email</span>
+              <a href="mailto:delicious.delight.qa@gmail.com">delicious.delight.qa@gmail.com</a>
             </li>
             <li>
               <Phone size={15} aria-hidden="true" />
-              <span>Add your phone</span>
+              <a href="tel:+97474002804">+97474002804</a>
             </li>
             <li>
               <MapPin size={15} aria-hidden="true" />
