@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { EASE, SectionHead } from '../common/Reveal';
+import { assetUrl } from '../../utils/assetUrl';
 
 const STEP_MS = 5000;
 
@@ -102,7 +103,7 @@ export default function CustomOrderSection({ onCustomClick }) {
           <AnimatePresence mode="wait">
             <motion.img
               key={CUSTOM_STEPS[active].image}
-              src={CUSTOM_STEPS[active].image}
+              src={assetUrl(CUSTOM_STEPS[active].image)}
               alt={CUSTOM_STEPS[active].title}
               initial={{ opacity: 0, scale: 1.08 }}
               animate={{ opacity: 1, scale: 1 }}

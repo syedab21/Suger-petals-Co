@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useProducts } from '../../contexts/ProductContext';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function AdminProductsListPage() {
   const { products, removeProduct } = useProducts();
@@ -44,7 +45,7 @@ export default function AdminProductsListPage() {
             {products.map((p) => (
               <tr key={p.id}>
                 <td className="admin-prod-cell">
-                  {p.image && <img src={p.image} alt={p.title} className="admin-thumb" />}
+                  {p.image && <img src={assetUrl(p.image)} alt={p.title} className="admin-thumb" />}
                   <div>
                     <strong>{p.title}</strong>
                     <div className="cod-muted">{p.description}</div>

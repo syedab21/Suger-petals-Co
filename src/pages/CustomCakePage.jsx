@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../hooks/useCart';
 import { STORE_CONFIG } from '../lib/supabase';
+import { assetUrl } from '../utils/assetUrl';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import CartDrawer from '../components/overlays/CartDrawer';
@@ -599,7 +600,7 @@ export default function CustomCakePage() {
             <aside className="custom-summary">
               <div className="custom-summary__media">
                 <img
-                  src="/images/hero/sugar-petals-hero.jpg"
+                  src={assetUrl('/images/hero/sugar-petals-hero.jpg')}
                   alt="Custom handcrafted eggless celebration cake"
                 />
               </div>
@@ -779,7 +780,7 @@ export default function CustomCakePage() {
             <aside className="custom-summary">
               <div className="custom-summary__media">
                 <img
-                  src="/images/hero/sugar-petals-hero.jpg"
+                  src={assetUrl('/images/hero/sugar-petals-hero.jpg')}
                   alt="Custom handcrafted eggless celebration cake"
                 />
               </div>

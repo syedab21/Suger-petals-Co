@@ -61,7 +61,7 @@ export default function App() {
         <ProductProvider>
           <AdminAuthProvider>
             <CartProvider>
-              <BrowserRouter>
+              <BrowserRouter basename={import.meta.env.BASE_URL}>
                 <ScrollToTop />
                 <Suspense fallback={<PageFallback />}>
                   <Routes>

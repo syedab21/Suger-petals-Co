@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function SpotlightBand({ imageSrc, alt, tag = 'Artisanal Celebration Cakes' }) {
   const containerRef = useRef(null);
@@ -17,7 +18,7 @@ export default function SpotlightBand({ imageSrc, alt, tag = 'Artisanal Celebrat
       <div className="fb-spotlight__band" ref={containerRef}>
         <motion.div className="fb-spotlight__clip" style={{ clipPath: clip }}>
           <motion.img
-            src={imageSrc}
+            src={assetUrl(imageSrc)}
             alt={alt || tag}
             style={{ scale, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 55%' }}
             loading="lazy"

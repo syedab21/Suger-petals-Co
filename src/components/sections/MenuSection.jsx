@@ -5,6 +5,7 @@ import { categories as defaultCategories } from '../../data/products';
 import ProductArt from '../common/ProductArt';
 import CategoryFilter from '../common/CategoryFilter';
 import { EASE, SectionHead } from '../common/Reveal';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function MenuSection({
   categories = defaultCategories,
@@ -65,7 +66,7 @@ export default function MenuSection({
             >
               <div className="card-image fb-img-zoom">
                 {product.image ? (
-                  <img className="card-photo" src={product.image} alt={product.name} loading="lazy" />
+                  <img className="card-photo" src={assetUrl(product.image)} alt={product.name} loading="lazy" />
                 ) : (
                   <ProductArt type={product.type} />
                 )}

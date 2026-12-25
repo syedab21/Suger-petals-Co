@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { Search, ShoppingBag, X } from 'lucide-react';
 import { logoUrl } from '../../data/media';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function Navbar({ totalItems, menuOpen, onToggleMenu, onOpenCart, onNavigate }) {
   return (
@@ -10,7 +11,7 @@ export default function Navbar({ totalItems, menuOpen, onToggleMenu, onOpenCart,
       </div>
       <nav className="nav">
         <button className="brand" onClick={() => onNavigate('home')} data-testid="brand-home-link">
-          <img className="brand-logo" src={logoUrl} alt="Sugar Petals Confectioneries logo" />
+          <img className="brand-logo" src={assetUrl(logoUrl)} alt="Sugar Petals Confectioneries logo" />
           <span>
             Sugar
             <br />

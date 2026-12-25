@@ -3,6 +3,7 @@ import { ClipboardList, FolderTree, LayoutDashboard, LogOut, Package, PlusCircle
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { isSupabaseConfigured, STORE_CONFIG } from '../../lib/supabase';
 import { logoUrl } from '../../data/media';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function AdminLayout() {
   const { user, signOut } = useAdminAuth();
@@ -17,7 +18,7 @@ export default function AdminLayout() {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <Link to="/admin" className="admin-brand">
-          <img src={logoUrl} alt={STORE_CONFIG.name} className="brand-logo" />
+          <img src={assetUrl(logoUrl)} alt={STORE_CONFIG.name} className="brand-logo" />
           <div>
             <strong>{STORE_CONFIG.name}</strong>
             <span>Admin Studio</span>

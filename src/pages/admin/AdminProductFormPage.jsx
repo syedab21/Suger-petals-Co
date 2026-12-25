@@ -5,6 +5,7 @@ import { fetchProductById, uploadProductImage } from '../../api/productService';
 import { useProducts } from '../../contexts/ProductContext';
 import { useCategories } from '../../contexts/CategoryContext';
 import { galleryImages } from '../../data/media';
+import { assetUrl } from '../../utils/assetUrl';
 
 const PRESET_PHOTOS = galleryImages.slice(0, 8);
 const BADGE_PRESETS = [
@@ -242,7 +243,7 @@ export default function AdminProductFormPage() {
                     <div className="apf-variant-media__row">
                       <div className="apf-variant-thumb">
                         {v.image || form.image ? (
-                          <img src={v.image || form.image} alt={v.title || 'Variant'} />
+                          <img src={assetUrl(v.image || form.image)} alt={v.title || 'Variant'} />
                         ) : (
                           <ImageIcon size={20} />
                         )}
@@ -279,7 +280,7 @@ export default function AdminProductFormPage() {
             <h2 className="apf-card__title">Product Image *</h2>
             <div className={`apf-image-drop ${form.image ? 'has-image' : ''}`}>
               {form.image ? (
-                <img src={form.image} alt={form.title || 'Product preview'} />
+                <img src={assetUrl(form.image)} alt={form.title || 'Product preview'} />
               ) : (
                 <div className="apf-image-drop__empty">
                   <ImageIcon size={32} />
@@ -313,7 +314,7 @@ export default function AdminProductFormPage() {
                     onClick={() => setForm((f) => ({ ...f, image: photo.src }))}
                     title={photo.title}
                   >
-                    <img src={photo.src} alt={photo.alt} loading="lazy" />
+                    <img src={assetUrl(photo.src)} alt={photo.alt} loading="lazy" />
                   </button>
                 ))}
               </div>

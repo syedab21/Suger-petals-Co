@@ -9,6 +9,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import ProductArt from '../components/common/ProductArt';
 import CartDrawer from '../components/overlays/CartDrawer';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function CheckoutPage() {
   const { items, totalItems, subtotalFormatted, updateQty, clearCart } = useCart();
@@ -212,7 +213,7 @@ export default function CheckoutPage() {
                     <li key={item.cartKey || item.id || item.name} className="chk-summary__item">
                       <div className="chk-summary__thumb">
                         {item.image ? (
-                          <img src={item.image} alt={item.name} />
+                          <img src={assetUrl(item.image)} alt={item.name} />
                         ) : (
                           <ProductArt type={item.type} />
                         )}

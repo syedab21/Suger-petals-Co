@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { galleryCategories, galleryImages } from '../../data/media';
 import CategoryFilter from '../common/CategoryFilter';
 import { EASE, SectionHead } from '../common/Reveal';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function GallerySection() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -48,7 +49,7 @@ export default function GallerySection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE, delay: Math.min(index * 0.025, 0.25) }}
           >
-            <img src={image.src} alt={image.alt} loading="lazy" />
+            <img src={assetUrl(image.src)} alt={image.alt} loading="lazy" />
             <span>
               {String(index + 1).padStart(2, '0')} / {image.category} · {image.title}
             </span>

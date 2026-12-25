@@ -2,6 +2,7 @@ import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'fram
 import { ArrowUpRight } from 'lucide-react';
 import { heroImage, logoUrl } from '../../data/media';
 import { EASE, MaskLines, Reveal } from '../common/Reveal';
+import { assetUrl } from '../../utils/assetUrl';
 
 function RotatingBadge({ text = '100% EGGLESS • SWEETNESS IN EVERY BITE • ' }) {
   return (
@@ -17,7 +18,7 @@ function RotatingBadge({ text = '100% EGGLESS • SWEETNESS IN EVERY BITE • ' 
           <textPath href="#sp-badge-circle">{text}</textPath>
         </text>
       </svg>
-      <img src={logoUrl} alt="" className="fb-badge__center-logo" />
+      <img src={assetUrl(logoUrl)} alt="" className="fb-badge__center-logo" />
     </div>
   );
 }
@@ -141,7 +142,7 @@ export default function HeroSection({ onShopClick, onCustomClick }) {
             transition={{ duration: 1.4, ease: EASE, delay: 0.3 }}
           >
             <motion.img
-              src={heroImage.src}
+              src={assetUrl(heroImage.src)}
               alt={heroImage.alt}
               style={{ y: imgY }}
               initial={{ scale: 1.3 }}

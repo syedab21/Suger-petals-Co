@@ -10,6 +10,7 @@ import Footer from '../components/layout/Footer';
 import ProductArt from '../components/common/ProductArt';
 import CartDrawer from '../components/overlays/CartDrawer';
 import ToastNotice from '../components/common/ToastNotice';
+import { assetUrl } from '../utils/assetUrl';
 
 const DEFAULT_OPTIONS = ['Eggless (Cream Finish)', 'Eggless (Fondant Finish)'];
 const WEIGHT_PRESETS = ['0.5 kg', '1 kg', '1.5 kg', '2 kg', '3 kg', 'Custom'];
@@ -178,7 +179,7 @@ export default function ProductDetailsPage() {
               <div className="pdp-media">
                 <div className="pdp-main-frame">
                   {selectedImage ? (
-                    <img src={selectedImage} alt={product.title} />
+                    <img src={assetUrl(selectedImage)} alt={product.title} />
                   ) : (
                     <ProductArt type={product.type} />
                   )}
@@ -193,7 +194,7 @@ export default function ProductDetailsPage() {
                         className={`pdp-thumb ${selectedImage === src ? 'is-active' : ''}`}
                         onClick={() => setSelectedImage(src)}
                       >
-                        <img src={src} alt={product.title} />
+                        <img src={assetUrl(src)} alt={product.title} />
                       </button>
                     ))}
                   </div>

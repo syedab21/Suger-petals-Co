@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { logoUrl } from '../../data/media';
 import { STORE_CONFIG } from '../../lib/supabase';
+import { assetUrl } from '../../utils/assetUrl';
 
 const SHOP_LINKS = [
   { label: 'Fondant Cakes', to: '/shop?category=Fondant%20Cakes' },
@@ -27,7 +28,7 @@ export default function Footer() {
       <div className="footer-grid">
         <div className="footer-col footer-col--brand">
           <Link to="/" className="footer-brand">
-            <img className="footer-logo" src={logoUrl} alt="Sugar Petals Confectioneries logo" />
+            <img className="footer-logo" src={assetUrl(logoUrl)} alt="Sugar Petals Confectioneries logo" />
             <h2>
               Sugar <i>Petals</i>
             </h2>

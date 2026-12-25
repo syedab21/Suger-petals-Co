@@ -23,7 +23,7 @@ export default class ErrorBoundary extends React.Component {
                 className="fb-btn fb-btn--primary"
                 onClick={() => {
                   this.setState({ error: null });
-                  window.location.href = '/';
+                  window.location.href = import.meta.env.BASE_URL || '/';
                 }}
               >
                 Return to Storefront

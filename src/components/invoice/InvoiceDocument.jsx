@@ -3,6 +3,7 @@ import { ArrowLeft, Printer } from 'lucide-react';
 import { formatDeliveryFee, formatMoney } from '../../lib/orderUtils';
 import { STORE_CONFIG } from '../../lib/supabase';
 import { logoUrl } from '../../data/media';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function InvoiceDocument({ order }) {
   const c = order.customer || {};
@@ -25,7 +26,7 @@ export default function InvoiceDocument({ order }) {
 
       <header className="invoice-header">
         <div className="invoice-brand">
-          <img src={logoUrl} alt={`${STORE_CONFIG.name} logo`} className="brand-logo" />
+          <img src={assetUrl(logoUrl)} alt={`${STORE_CONFIG.name} logo`} className="brand-logo" />
           <div>
             <h1>{STORE_CONFIG.name}</h1>
             <span>Official Customer Invoice · Cash on Delivery</span>

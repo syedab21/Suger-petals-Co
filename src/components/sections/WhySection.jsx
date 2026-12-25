@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { CakeSlice, HeartHandshake, Leaf, Sparkles, Utensils } from 'lucide-react';
 import { EASE, SectionHead } from '../common/Reveal';
+import { assetUrl } from '../../utils/assetUrl';
 
 const BENTO_CARDS = [
   {
@@ -78,7 +79,7 @@ export default function WhySection() {
             {card.image && (
               <div className="fb-bento__media">
                 <img
-                  src={card.image}
+                  src={assetUrl(card.image)}
                   alt={card.title}
                   loading="lazy"
                   style={card.imagePosition ? { objectPosition: card.imagePosition } : undefined}

@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Minus, Plus, X } from 'lucide-react';
 import ProductArt from '../common/ProductArt';
 import { EASE } from '../common/Reveal';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function CartDrawer({
   isOpen,
@@ -50,7 +51,7 @@ export default function CartDrawer({
                     return (
                     <div key={itemKey} className="cart-item">
                       {item.image ? (
-                        <img className="cart-thumb" src={item.image} alt={item.name} />
+                        <img className="cart-thumb" src={assetUrl(item.image)} alt={item.name} />
                       ) : (
                         <ProductArt type={item.type} />
                       )}
