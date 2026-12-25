@@ -31,7 +31,7 @@ export default function AdminProductFormPage() {
   const [form, setForm] = useState({
     title: '',
     description: '',
-    category_slug: 'cakes',
+    category_slug: 'cream',
     badge: '',
     image: '',
   });
@@ -190,7 +190,7 @@ export default function AdminProductFormPage() {
               <textarea
                 value={form.description}
                 onChange={updateField('description')}
-                placeholder="Describe flavours, layers, size, egg/eggless options, and packaging details…"
+                placeholder="Describe flavours, layers, size, eggless finish, and packaging details…"
               />
             </label>
           </section>
@@ -224,11 +224,11 @@ export default function AdminProductFormPage() {
                   </div>
 
                   <label className="apf-field">
-                    <span>Option Name / Diet</span>
+                    <span>Option Name / Finish</span>
                     <input
                       value={v.title}
                       onChange={(e) => updateVariant(idx, 'title', e.target.value)}
-                      placeholder="e.g. Eggless, Egg, Classic"
+                      placeholder="e.g. Eggless (Cream Finish), Eggless (Fondant Finish)"
                     />
                   </label>
 

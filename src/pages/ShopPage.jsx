@@ -16,7 +16,7 @@ export default function ShopPage() {
   const { categories } = useCategories();
   const { items: cart, totalItems, addItem, updateQty } = useCart();
 
-  const [filter, setFilter] = useState(params.get('category') || 'Cakes');
+  const [filter, setFilter] = useState(params.get('category') || 'All');
   const [query, setQuery] = useState(params.get('q') || '');
   const [cartOpen, setCartOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

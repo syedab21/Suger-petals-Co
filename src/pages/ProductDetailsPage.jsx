@@ -11,7 +11,7 @@ import ProductArt from '../components/common/ProductArt';
 import CartDrawer from '../components/overlays/CartDrawer';
 import ToastNotice from '../components/common/ToastNotice';
 
-const DEFAULT_OPTIONS = ['Eggless', 'Egg'];
+const DEFAULT_OPTIONS = ['Eggless (Cream Finish)', 'Eggless (Fondant Finish)'];
 const WEIGHT_PRESETS = ['0.5 kg', '1 kg', '1.5 kg', '2 kg', '3 kg', 'Custom'];
 
 export default function ProductDetailsPage() {

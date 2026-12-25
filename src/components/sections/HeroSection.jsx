@@ -3,18 +3,18 @@ import { ArrowUpRight } from 'lucide-react';
 import { heroImage, logoUrl } from '../../data/media';
 import { EASE, MaskLines, Reveal } from '../common/Reveal';
 
-function RotatingBadge({ text = 'FRESHLY BAKED • EGG & EGGLESS • MADE WITH JOY • ' }) {
+function RotatingBadge({ text = '100% EGGLESS • SWEETNESS IN EVERY BITE • ' }) {
   return (
     <div className="fb-badge" aria-hidden="true">
       <svg viewBox="0 0 200 200" className="fb-badge__ring">
         <defs>
           <path
-            id="dd-badge-circle"
+            id="sp-badge-circle"
             d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
           />
         </defs>
         <text>
-          <textPath href="#dd-badge-circle">{text}</textPath>
+          <textPath href="#sp-badge-circle">{text}</textPath>
         </text>
       </svg>
       <img src={logoUrl} alt="" className="fb-badge__center-logo" />
@@ -52,7 +52,7 @@ export default function HeroSection({ onShopClick, onCustomClick }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
         >
-          ✦ A HOME BAKER · HAPPY TO SERVE U
+          ✦ SUGAR PETALS CONFECTIONERIES · DOHA, QATAR
         </motion.span>
 
         <h1 className="fb-hero__h1">
@@ -70,8 +70,8 @@ export default function HeroSection({ onShopClick, onCustomClick }) {
         </h1>
 
         <Reveal as="p" className="fb-hero__intro" delay={0.35} y={24}>
-          Customize your cake with Delicious Delight. Small-batch sponges, handcrafted details, and
-          zero preservatives — baked fresh to order for every celebration.
+          Your one-stop home bakery for customized 100% eggless cakes. From sculpted fondant cakes
+          and floral cream cakes to tea time loaves, cupcakes, muffins, and cake pops.
         </Reveal>
 
         <motion.div
@@ -111,11 +111,11 @@ export default function HeroSection({ onShopClick, onCustomClick }) {
         >
           <div>
             <strong>100%</strong>
-            <span>Fresh to order</span>
+            <span>Eggless bakes</span>
           </div>
           <div>
-            <strong>Egg &amp; Eggless</strong>
-            <span>Both available</span>
+            <strong>One-Stop</strong>
+            <span>Cakes to cake pops</span>
           </div>
           <div>
             <strong>Zero</strong>
@@ -157,11 +157,11 @@ export default function HeroSection({ onShopClick, onCustomClick }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.05, duration: 0.8, ease: EASE }}
           >
-            <span className="fb-hero__chip-num">25+</span>
+            <span className="fb-hero__chip-num">6+</span>
             <span>
-              Real custom bakes
+              Eggless categories
               <br />
-              in our gallery
+              in one sweet stop
             </span>
           </motion.div>
         </motion.div>

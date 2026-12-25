@@ -1,22 +1,22 @@
 :root {
-  /* Brand 5-Color Palette */
-  --camel: #C69753;
-  --soft-linen: #F2EBDF;
-  --olive-wood: #756645;
-  --palm-leaf: #8E8657;
-  --cinnamon-wood: #BB7352;
+  /* Brand 5-Color Palette — Sugar Petals Confectioneries */
+  --camel: #C59860;         /* Antique Gold */
+  --soft-linen: #FEF6EF;    /* Petal Ivory */
+  --olive-wood: #592814;    /* Deep Cocoa */
+  --palm-leaf: #616C50;     /* Botanical Sage */
+  --cinnamon-wood: #A84C5B; /* Velvet Rose */
 
   /* RGB channels for transparent compositions */
-  --camel-rgb: 198, 151, 83;
-  --soft-linen-rgb: 242, 235, 223;
-  --olive-wood-rgb: 117, 102, 69;
-  --palm-leaf-rgb: 142, 134, 87;
-  --cinnamon-wood-rgb: 187, 115, 82;
+  --camel-rgb: 197, 152, 96;
+  --soft-linen-rgb: 254, 246, 239;
+  --olive-wood-rgb: 89, 40, 20;
+  --palm-leaf-rgb: 97, 108, 80;
+  --cinnamon-wood-rgb: 168, 76, 91;
 
   /* Semantic Aliases (strictly derived from the 5 colors) */
   --ink: var(--olive-wood);
   --cream: var(--soft-linen);
-  --paper: rgba(var(--camel-rgb), 0.13);
+  --paper: rgba(var(--cinnamon-wood-rgb), 0.08);
   --sage: var(--palm-leaf);
   --terra: var(--cinnamon-wood);
 

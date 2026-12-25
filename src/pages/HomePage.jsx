@@ -25,7 +25,7 @@ export default function HomePage() {
   const { categories } = useCategories();
   const { items: cart, totalItems, addItem, updateQty } = useCart();
 
-  const [filter, setFilter] = useState('Cakes');
+  const [filter, setFilter] = useState('All');
   const [query, setQuery] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
   const [notice, setNotice] = useState('');
@@ -88,9 +88,9 @@ export default function HomePage() {
         <MarqueeSection />
         <StorySection onCustomClick={() => navigate('/custom-cakes')} />
         <SpotlightBand
-          imageSrc="/images/bento/sweet-as-you-heart.jpeg"
-          alt="Sweet as You red heart bento cake in gift box"
-          tag="Sweet as You · Signature Bento Box"
+          imageSrc="/images/brand/spotlight-spread.jpg"
+          alt="Sugar Petals Confectioneries eggless cakes, cupcakes, tea loaves, and cake pops spread"
+          tag="100% Eggless · One Sweet Stop"
         />
         <MenuSection
           categories={categoryNames}

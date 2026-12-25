@@ -33,27 +33,27 @@ function buildItemsHtml(items, currency) {
         item.custom_name && !name.includes(item.custom_name) ? `Name: ${item.custom_name}` : '',
       ].filter(Boolean);
       const extraLine = extras.length
-        ? `<div style="font-size:12px;color:#8E8657;margin-top:3px;">${escapeHtml(extras.join(' · '))}</div>`
+        ? `<div style="font-size:12px;color:#616C50;margin-top:3px;">${escapeHtml(extras.join(' · '))}</div>`
         : '';
-      return `<tr><td style="padding:8px 0;border-bottom:1px solid #C69753;">${escapeHtml(
+      return `<tr><td style="padding:8px 0;border-bottom:1px solid #C59860;">${escapeHtml(
         name,
-      )}${extraLine}</td><td style="padding:8px;text-align:center;border-bottom:1px solid #C69753;">${escapeHtml(
+      )}${extraLine}</td><td style="padding:8px;text-align:center;border-bottom:1px solid #C59860;">${escapeHtml(
         item.quantity,
-      )}</td><td style="padding:8px 0;text-align:right;border-bottom:1px solid #C69753;">${escapeHtml(
+      )}</td><td style="padding:8px 0;text-align:right;border-bottom:1px solid #C59860;">${escapeHtml(
         item.price_formatted || formatMoney((item.price_in_cents || 0) * item.quantity, currency),
       )}</td></tr>`;
     })
     .join('');
 
   return minifyHtml(
-    `<table style="width:100%;border-collapse:collapse;font-family:sans-serif;font-size:14px;color:#756645;"><thead><tr><th style="text-align:left;padding-bottom:8px;border-bottom:2px solid #756645;">Item</th><th style="text-align:center;padding-bottom:8px;border-bottom:2px solid #756645;">Qty</th><th style="text-align:right;padding-bottom:8px;border-bottom:2px solid #756645;">Amount</th></tr></thead><tbody>${rows}</tbody></table>`,
+    `<table style="width:100%;border-collapse:collapse;font-family:sans-serif;font-size:14px;color:#592814;"><thead><tr><th style="text-align:left;padding-bottom:8px;border-bottom:2px solid #592814;">Item</th><th style="text-align:center;padding-bottom:8px;border-bottom:2px solid #592814;">Qty</th><th style="text-align:right;padding-bottom:8px;border-bottom:2px solid #592814;">Amount</th></tr></thead><tbody>${rows}</tbody></table>`,
   );
 }
 
 function buildCustomerHtml(customer) {
   const c = customer || {};
   return minifyHtml(
-    `<div style="font-family:sans-serif;font-size:14px;color:#756645;line-height:1.6;"><strong>${escapeHtml(
+    `<div style="font-family:sans-serif;font-size:14px;color:#592814;line-height:1.6;"><strong>${escapeHtml(
       c.name,
     )}</strong><br/>${escapeHtml(c.email)} · ${escapeHtml(c.phone)}<br/>${escapeHtml(
       c.address,
@@ -123,26 +123,26 @@ export function buildEmailParams(order, mode) {
 
   const paymentHtml = isReceived
     ? minifyHtml(
-        `<div style="font-family:sans-serif;font-size:14px;color:#756645;line-height:1.8;">Status: <strong style="color:#BB7352;">Pending Bakery Confirmation</strong><br/>Delivery Charges: <strong>To be confirmed</strong></div>`,
+        `<div style="font-family:sans-serif;font-size:14px;color:#592814;line-height:1.8;">Status: <strong style="color:#A84C5B;">Pending Bakery Confirmation</strong><br/>Delivery Charges: <strong>To be confirmed</strong></div>`,
       )
     : minifyHtml(
-        `<div style="font-family:sans-serif;font-size:14px;color:#756645;line-height:1.8;">Subtotal: <strong>${escapeHtml(
+        `<div style="font-family:sans-serif;font-size:14px;color:#592814;line-height:1.8;">Subtotal: <strong>${escapeHtml(
           subtotal,
         )}</strong><br/>Delivery: <strong>${escapeHtml(
           delivery,
-        )}</strong><br/>Total Due on Delivery: <strong style="color:#BB7352;">${escapeHtml(total)}</strong></div>`,
+        )}</strong><br/>Total Due on Delivery: <strong style="color:#A84C5B;">${escapeHtml(total)}</strong></div>`,
       );
 
   const buttonHtml = minifyHtml(
     `<a href="${escapeHtml(
       ctaUrl,
-    )}" style="display:inline-block;padding:11px 20px;background:#756645;color:#F2EBDF;text-decoration:none;border-radius:8px;font-weight:600;font-family:sans-serif;font-size:14px;">${escapeHtml(
+    )}" style="display:inline-block;padding:11px 20px;background:#592814;color:#FEF6EF;text-decoration:none;border-radius:8px;font-weight:600;font-family:sans-serif;font-size:14px;">${escapeHtml(
       ctaLabel,
     )}</a>`,
   );
 
   const footerHtml = minifyHtml(
-    `<p style="margin:20px 0 0;padding-top:14px;border-top:1px solid #C69753;font-size:12px;color:#8E8657;line-height:1.5;">${escapeHtml(
+    `<p style="margin:20px 0 0;padding-top:14px;border-top:1px solid #C59860;font-size:12px;color:#616C50;line-height:1.5;">${escapeHtml(
       STORE_CONFIG.name,
     )} · Doha, Qatar<br/>Questions about your order? Reply directly to ${escapeHtml(
       STORE_CONFIG.adminEmail,
@@ -150,7 +150,7 @@ export function buildEmailParams(order, mode) {
   );
 
   const invoiceHtml = minifyHtml(
-    `<div style="background:#F2EBDF;padding:24px;border-radius:12px;font-family:sans-serif;color:#756645;max-width:600px;"><h2 style="margin:0 0 8px;color:#756645;font-size:20px;">${escapeHtml(
+    `<div style="background:#FEF6EF;padding:24px;border-radius:12px;font-family:sans-serif;color:#592814;max-width:600px;"><h2 style="margin:0 0 8px;color:#592814;font-size:20px;">${escapeHtml(
       STORE_CONFIG.name,
     )}: ${escapeHtml(heading)}</h2><p style="margin:0 0 10px;font-size:14px;">Order Reference: <strong>${escapeHtml(
       order.ref,

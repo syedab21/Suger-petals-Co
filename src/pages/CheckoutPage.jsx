@@ -25,7 +25,7 @@ export default function CheckoutPage() {
     city: '',
     zone: '',
     preferredDate: '',
-    eggPreference: 'Eggless',
+    eggPreference: '100% Eggless',
     note: '',
   });
   const [submitting, setSubmitting] = useState(false);
@@ -187,8 +187,7 @@ export default function CheckoutPage() {
                     <label className="chk-field">
                       <span>Egg preference</span>
                       <select value={form.eggPreference} onChange={updateField('eggPreference')}>
-                        <option value="Eggless">Eggless</option>
-                        <option value="Egg">Egg</option>
+                        <option value="100% Eggless">100% Eggless</option>
                       </select>
                     </label>
                   </div>

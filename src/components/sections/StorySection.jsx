@@ -8,21 +8,22 @@ export default function StorySection({ onCustomClick }) {
         <SectionHead
           eyebrow="Our Little World"
           lines={[
-            'Making every .',
+            'Making every',
             <>
-              Celebration <i> extra</i> special.
+              Celebration <i>extra</i> special.
             </>,
           ]}
         />
 
         <Reveal delay={0.15} y={32}>
           <p className="large-copy">
-            From the first whisk to the final flourish, every Delicious Delight bake is made by
-            hand, for the people you love.
+            From the first whisk to the final sugar petal, every Sugar Petals Confectioneries bake
+            is crafted by hand, 100% eggless, for the people you love.
           </p>
           <p className="muted-copy">
-            Orders taken for all occasions. Egg and eggless options available. No preservatives,
-            freshly baked. All types of cakes, cupcakes, bento cakes, brownies, and many more.
+            Specialized in all types of customized eggless cakes. Fondant cakes, cream cakes, tea
+            time cakes, cupcakes, muffins, and cake pops — everything freshly baked in one sweet
+            stop.
           </p>
           <button
             className="fb-btn fb-btn--dark"

@@ -8,9 +8,9 @@ export default function ProductArt({ type, large = false }) {
       <span>{emoji}</span>
       <i />
       <b>
-        Delicious
+        Sugar
         <br />
-        Delight
+        Petals
       </b>
     </div>
   );

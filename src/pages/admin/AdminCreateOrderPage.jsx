@@ -17,7 +17,7 @@ const emptyItem = () => ({
   title: '',
   weight: '1 kg',
   flavour: '',
-  diet: 'Eggless',
+  diet: '100% Eggless',
   details: '',
   quantity: '1',
   price_qar: '',
@@ -113,7 +113,7 @@ export default function AdminCreateOrderPage() {
           city: customer.city.trim() || 'Doha',
           zone: customer.zone.trim(),
           preferredDate: customer.preferredDate,
-          eggPreference: items[0]?.diet || 'Eggless',
+          eggPreference: items[0]?.diet || '100% Eggless',
           note: combinedNote,
         },
         items: formattedItems,
@@ -366,13 +366,14 @@ export default function AdminCreateOrderPage() {
 
                   <div className="apf-row">
                     <label className="apf-field">
-                      <span>Egg / Eggless</span>
+                      <span>Cake Style (100% Eggless)</span>
                       <select
                         value={item.diet}
                         onChange={(e) => updateItem(idx, 'diet', e.target.value)}
                       >
-                        <option value="Eggless">Eggless</option>
-                        <option value="Egg">Egg</option>
+                        <option value="100% Eggless">100% Eggless</option>
+                        <option value="Eggless (Cream Finish)">Eggless (Cream Finish)</option>
+                        <option value="Eggless (Fondant Finish)">Eggless (Fondant Finish)</option>
                       </select>
                     </label>
                     <label className="apf-field">

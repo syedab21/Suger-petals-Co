@@ -9,8 +9,8 @@ const BENTO_CARDS = [
     icon: <CakeSlice size={18} />,
     title: 'Handcrafted in small batches',
     text: 'Every sponge, ganache, and buttercream swirl is whipped from scratch right before your celebration — never frozen, never rushed.',
-    image: '/images/cakes/bride-to-be-two-tier.jpeg',
-    imagePosition: 'center 28%',
+    image: '/images/cakes/peacock-feather-berry-cake.jpg',
+    imagePosition: 'center 35%',
   },
   {
     area: 'b',
@@ -23,8 +23,8 @@ const BENTO_CARDS = [
     area: 'c',
     tone: 'paper',
     icon: <Utensils size={18} />,
-    title: 'Egg & eggless choices',
-    text: 'Every cake and cupcake recipe is perfected in both egg and eggless versions.',
+    title: '100% eggless kitchen',
+    text: 'Every fondant cake, cream cake, tea loaf, cupcake, muffin, and cake pop is baked completely eggless.',
   },
   {
     area: 'd',
@@ -32,18 +32,18 @@ const BENTO_CARDS = [
     layout: 'split',
     icon: <Sparkles size={18} />,
     title: 'Custom themes for every age',
-    text: 'From milestone baby cakes and gaming themes to elegant bridal tiers and corporate celebrations.',
-    image: '/images/custom/fairy-garden-two-tier.jpeg',
-    imagePosition: 'center 25%',
+    text: 'From sculpted fondant characters and kids’ themes to elegant floral cream tiers for weddings and milestones.',
+    image: '/images/custom/harry-potter-fondant-cake.jpg',
+    imagePosition: 'center 35%',
   },
   {
     area: 'e',
     tone: 'ink',
     layout: 'split',
     icon: <HeartHandshake size={18} />,
-    title: 'Made for moments big & small',
-    text: 'Whether it is a 2-tier centerpiece or a single “Sweet as You” bento box, every detail gets our full care.',
-    image: '/images/bento/sweet-as-you-heart.jpeg',
+    title: 'Everything in one sweet stop',
+    text: 'Pair a centerpiece cake with matching cupcakes, bakery-style muffins, tea time loaves, and hand-dipped cake pops.',
+    image: '/images/muffins/bakery-muffins.jpg',
     imagePosition: 'center center',
   },
 ];
@@ -52,11 +52,11 @@ export default function WhySection() {
   return (
     <section className="why section">
       <SectionHead
-        eyebrow="Why Delicious Delight"
+        eyebrow="Why Sugar Petals"
         lines={[
-          'Small details.',
+          'Sweetness in',
           <>
-            <i>Lots</i> of delight.
+            <i>every</i> bite.
           </>,
         ]}
       />

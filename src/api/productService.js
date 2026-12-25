@@ -40,11 +40,11 @@ export function normalizeProduct(row) {
 
 export const FALLBACK_PRODUCTS = STATIC_PRODUCTS.map((p, idx) =>
   normalizeProduct({
-    id: `dd-${p.type || idx + 1}`,
+    id: `sp-${p.type || idx + 1}`,
     title: p.name,
     description: p.description,
     category: p.category,
-    category_slug: p.category.toLowerCase(),
+    category_slug: p.category_slug || p.category.toLowerCase(),
     type: p.type,
     emoji: p.emoji,
     image: p.image || '',
@@ -90,7 +90,7 @@ export async function upsertProduct(payload) {
     sale_price_formatted: saleInCents != null ? formatMoney(saleInCents, currency) : null,
     image: payload.image || '',
     images: payload.images || [],
-    category_slug: (payload.category_slug || 'cakes').toLowerCase(),
+    category_slug: (payload.category_slug || 'cream').toLowerCase(),
     badge: (payload.badge || '').trim() || null,
     inventory_quantity: Number(payload.inventory_quantity ?? 10),
     manage_inventory: Boolean(payload.manage_inventory ?? true),
@@ -131,8 +131,8 @@ export async function compressImageFile(file, maxDimension = 1200) {
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
-  // Fill transparent PNG backgrounds with soft-linen before JPEG encoding
-  ctx.fillStyle = '#F2EBDF';
+  // Fill transparent PNG backgrounds with petal-ivory before JPEG encoding
+  ctx.fillStyle = '#FEF6EF';
   ctx.fillRect(0, 0, width, height);
   ctx.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();

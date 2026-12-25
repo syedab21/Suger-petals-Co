@@ -3,7 +3,7 @@ import { useProducts } from '../contexts/ProductContext';
 import { formatMoney } from '../lib/orderUtils';
 import { STORE_CONFIG } from '../lib/supabase';
 
-const CART_KEY = 'dd_cart_v1';
+const CART_KEY = 'sp_cart_v1';
 const CartContext = createContext(null);
 
 function readStoredCart() {

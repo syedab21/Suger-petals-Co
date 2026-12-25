@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useCart } from '../hooks/useCart';
+import { STORE_CONFIG } from '../lib/supabase';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import CartDrawer from '../components/overlays/CartDrawer';
@@ -20,11 +21,12 @@ import { EASE, SectionHead } from '../components/common/Reveal';
 
 const FLAVOURS = [
   'Truffle Chocolate',
+  'Vanilla Berry',
   'Rasmalai',
+  'Red Velvet',
+  'Butterscotch Caramel',
   'Kunafa Pistachio',
   'Lotus Biscoff',
-  'Vanilla Berry',
-  'Red Velvet',
   'Something else',
 ];
 
@@ -35,7 +37,7 @@ const SIZES = [
   { value: '2-Tier Centerpiece', note: '25–35 servings' },
 ];
 
-const DIET_OPTIONS = ['Egg', 'Eggless'];
+const DIET_OPTIONS = ['Cream Finish', 'Fondant Finish'];
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const MONTHS = [
   'January',
@@ -300,7 +302,7 @@ function ThemedDatePicker({ value, onChange }) {
   );
 }
 
-const CUSTOM_WHATSAPP_NUMBER = '97474002804';
+const CUSTOM_WHATSAPP_NUMBER = STORE_CONFIG.whatsappNumber;
 
 function buildCustomCakeWhatsAppUrl(form) {
   const addressParts = [
@@ -312,12 +314,12 @@ function buildCustomCakeWhatsAppUrl(form) {
     .join(', ');
 
   const lines = [
-    'Hi Delicious Delight! Here is my custom cake request:',
+    'Hi Sugar Petals Confectioneries! Here is my customized eggless cake request:',
     '',
     `Occasion / Theme: ${form.occasion}`,
     `Size: ${form.size}`,
     `Flavour: ${form.flavour}`,
-    `Diet: ${form.diet}`,
+    `Cake Style: ${form.diet} (100% Eggless)`,
     `Preferred Date: ${formatReadableDate(form.date)}`,
     `Design Vision: ${form.vision}`,
     '',
@@ -328,7 +330,10 @@ function buildCustomCakeWhatsAppUrl(form) {
     form.deliveryNote.trim() ? `Delivery Note: ${form.deliveryNote.trim()}` : '',
   ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''));
 
-  return `https://wa.me/${CUSTOM_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  const query = `text=${encodeURIComponent(lines.join('\n'))}`;
+  return CUSTOM_WHATSAPP_NUMBER
+    ? `https://wa.me/${CUSTOM_WHATSAPP_NUMBER}?${query}`
+    : `https://wa.me/?${query}`;
 }
 
 export default function CustomCakePage() {
@@ -477,9 +482,9 @@ export default function CustomCakePage() {
             </h2>
             <p>
               Thank you, <strong>{form.name}</strong>. Your <strong>{form.occasion}</strong> brief (
-              {form.size} · {form.flavour} · {form.diet}) for{' '}
+              {form.size} · {form.flavour} · {form.diet}, 100% Eggless) for{' '}
               <strong>{formatReadableDate(form.date)}</strong> and delivery address are ready to
-              send to <strong>+974 7400 2804</strong>.
+              send{STORE_CONFIG.phoneDisplay ? <> to <strong>{STORE_CONFIG.phoneDisplay}</strong></> : ' on WhatsApp'}.
             </p>
             <div className="custom-success__actions">
               <a
@@ -594,8 +599,8 @@ export default function CustomCakePage() {
             <aside className="custom-summary">
               <div className="custom-summary__media">
                 <img
-                  src="/images/custom/fairy-garden-two-tier.jpeg"
-                  alt="Custom handcrafted celebration cake"
+                  src="/images/hero/sugar-petals-hero.jpg"
+                  alt="Custom handcrafted eggless celebration cake"
                 />
               </div>
               <div className="custom-summary__body">
@@ -615,8 +620,8 @@ export default function CustomCakePage() {
                     <dd>{form.flavour}</dd>
                   </div>
                   <div>
-                    <dt>Dietary</dt>
-                    <dd>{form.diet}</dd>
+                    <dt>Style</dt>
+                    <dd>{form.diet} (Eggless)</dd>
                   </div>
                   <div>
                     <dt>Date</dt>
@@ -681,8 +686,8 @@ export default function CustomCakePage() {
                 </div>
 
                 <div className="custom-field">
-                  <span>04 · Egg preference</span>
-                  <div className="custom-diet-row" role="radiogroup" aria-label="Egg preference">
+                  <span>04 · Cake style (100% Eggless)</span>
+                  <div className="custom-diet-row" role="radiogroup" aria-label="Cake style">
                     {DIET_OPTIONS.map((opt) => {
                       const active = form.diet === opt;
                       return (
@@ -766,7 +771,7 @@ export default function CustomCakePage() {
               </button>
               {!canSubmit && (
                 <p className="custom-form__hint">
-                  Choose a size, flavour, egg preference, and date to complete your request.
+                  Choose a size, flavour, cake style, and date to complete your request.
                 </p>
               )}
             </form>
@@ -774,8 +779,8 @@ export default function CustomCakePage() {
             <aside className="custom-summary">
               <div className="custom-summary__media">
                 <img
-                  src="/images/custom/fairy-garden-two-tier.jpeg"
-                  alt="Custom handcrafted celebration cake"
+                  src="/images/hero/sugar-petals-hero.jpg"
+                  alt="Custom handcrafted eggless celebration cake"
                 />
               </div>
               <div className="custom-summary__body">
@@ -795,8 +800,8 @@ export default function CustomCakePage() {
                     <dd>{form.flavour || 'Not selected'}</dd>
                   </div>
                   <div>
-                    <dt>Dietary</dt>
-                    <dd>{form.diet || 'Not selected'}</dd>
+                    <dt>Style</dt>
+                    <dd>{form.diet ? `${form.diet} (Eggless)` : 'Not selected'}</dd>
                   </div>
                   <div>
                     <dt>Date</dt>

@@ -6,15 +6,15 @@ export default function Navbar({ totalItems, menuOpen, onToggleMenu, onOpenCart,
   return (
     <>
       <div className="top-note">
-        ORDERS FOR ALL OCCASIONS <span>·</span> EGG &amp; EGGLESS <span>·</span> FRESHLY BAKED
+        CUSTOMIZED 100% EGGLESS CAKES <span>·</span> ONE-STOP CONFECTIONERY <span>·</span> DOHA, QATAR
       </div>
       <nav className="nav">
         <button className="brand" onClick={() => onNavigate('home')} data-testid="brand-home-link">
-          <img className="brand-logo" src={logoUrl} alt="Delicious Delight logo" />
+          <img className="brand-logo" src={logoUrl} alt="Sugar Petals Confectioneries logo" />
           <span>
-            Delicious
+            Sugar
             <br />
-            <em>Delight</em>
+            <em>Petals</em>
           </span>
         </button>
 

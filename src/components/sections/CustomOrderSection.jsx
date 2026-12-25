@@ -9,22 +9,22 @@ const CUSTOM_STEPS = [
   {
     title: 'Share your story',
     text: 'Tell us the occasion, colours, character, or mood — even a rough feeling is enough for us to design around.',
-    image: '/images/custom/hot-wheels-racing.jpeg',
+    image: '/images/hero/sugar-petals-hero.jpg',
   },
   {
-    title: 'Choose flavour & diet',
-    text: 'Pick from Truffle Chocolate, Rasmalai, Kunafa Pistachio, Biscoff, or classic sponges — egg or eggless.',
-    image: '/images/custom/unicorn-pastel-birthday.jpeg',
+    title: 'Choose flavour & style',
+    text: 'Pick from Truffle Chocolate, Vanilla Berry, Rasmalai, Red Velvet, or Butterscotch — every recipe 100% eggless.',
+    image: '/images/cakes/peacock-feather-berry-cake.jpg',
   },
   {
     title: 'Handcrafted details',
-    text: 'Fondant toppers, palette-knife florals, edible prints, and matching cupcakes shaped by hand in small batches.',
-    image: '/images/custom/fairy-garden-two-tier.jpeg',
+    text: 'Sculpted fondant toppers, floral cream piping, delicate sugar petals, and matching cupcakes or cake pops.',
+    image: '/images/custom/harry-potter-fondant-cake.jpg',
   },
   {
     title: 'Fresh for the moment',
-    text: 'Finished right before pickup so every layer arrives soft, vibrant, and ready for the centerpiece.',
-    image: '/images/custom/nintendo-switch-gamer.jpeg',
+    text: 'Finished right before pickup so every layer arrives soft, vibrant, and ready to be the centerpiece.',
+    image: '/images/custom/little-mermaid-ariel-cake.jpg',
   },
 ];
 

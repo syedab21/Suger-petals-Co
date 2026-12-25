@@ -1,12 +1,13 @@
 import { useLocation } from 'react-router-dom';
+import { STORE_CONFIG } from '../../lib/supabase';
 
-const DEFAULT_MESSAGE = 'Hi Delicious Delight! I would like to inquire about an order.';
+const DEFAULT_MESSAGE = 'Hi Sugar Petals Confectioneries! I would like to inquire about an order.';
 
 export default function WhatsAppButton() {
   const { pathname } = useLocation();
   if (pathname.startsWith('/admin')) return null;
 
-  const rawNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+  const rawNumber = STORE_CONFIG.whatsappNumber;
   const text = encodeURIComponent(DEFAULT_MESSAGE);
   const href = rawNumber
     ? `https://wa.me/${rawNumber}?text=${text}`

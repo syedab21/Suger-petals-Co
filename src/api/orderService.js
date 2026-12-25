@@ -6,7 +6,7 @@ import {
   generateToken,
 } from '../lib/orderUtils';
 
-const LOCAL_ORDERS_KEY = 'dd_local_orders_v1';
+const LOCAL_ORDERS_KEY = 'sp_local_orders_v1';
 const FAIL_FAST_CODES = new Set(['PGRST205', '42501', '42P01']);
 
 function sanitizeRef(ref) {

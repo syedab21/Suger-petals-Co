@@ -1,16 +1,15 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { logoUrl } from '../../data/media';
-
-const INSTAGRAM_URL =
-  'https://www.instagram.com/delicious.delight.qa?utm_source=qr&hvrq=MXVwOXBqNnNzMzd4cw==';
+import { STORE_CONFIG } from '../../lib/supabase';
 
 const SHOP_LINKS = [
-  { label: 'Cakes', to: '/shop?category=Cakes' },
-  { label: 'Bento', to: '/shop?category=Bento' },
+  { label: 'Fondant Cakes', to: '/shop?category=Fondant%20Cakes' },
+  { label: 'Cream Cakes', to: '/shop?category=Cream%20Cakes' },
+  { label: 'Tea Time Cakes', to: '/shop?category=Tea%20Time%20Cakes' },
   { label: 'Cupcakes', to: '/shop?category=Cupcakes' },
-  { label: 'Brownies', to: '/shop?category=Brownies' },
-  { label: 'Cookies', to: '/shop?category=Cookies' },
+  { label: 'Muffins', to: '/shop?category=Muffins' },
+  { label: 'Cake Pops', to: '/shop?category=Cake%20Pops' },
   { label: 'Custom Cakes', to: '/custom-cakes' },
 ];
 
@@ -28,14 +27,14 @@ export default function Footer() {
       <div className="footer-grid">
         <div className="footer-col footer-col--brand">
           <Link to="/" className="footer-brand">
-            <img className="footer-logo" src={logoUrl} alt="Delicious Delight logo" />
+            <img className="footer-logo" src={logoUrl} alt="Sugar Petals Confectioneries logo" />
             <h2>
-              Delicious <i>Delight</i>
+              Sugar <i>Petals</i>
             </h2>
           </Link>
           <p className="footer-tagline">
-            Small-batch celebration cakes &amp; desserts, baked fresh by hand in our home kitchen.
-            Egg &amp; eggless, made to order.
+            Your one-stop home bakery for customized 100% eggless fondant cakes, cream cakes, tea
+            time cakes, cupcakes, muffins, and cake pops.
           </p>
         </div>
 
@@ -66,29 +65,33 @@ export default function Footer() {
           <ul className="footer-list footer-list--contact">
             <li>
               <Mail size={15} aria-hidden="true" />
-              <a href="mailto:delicious.delight.qa@gmail.com">delicious.delight.qa@gmail.com</a>
+              <a href={`mailto:${STORE_CONFIG.adminEmail}`}>{STORE_CONFIG.adminEmail}</a>
             </li>
-            <li>
-              <Phone size={15} aria-hidden="true" />
-              <a href="tel:+97474002804">+97474002804</a>
-            </li>
+            {STORE_CONFIG.whatsappNumber && (
+              <li>
+                <Phone size={15} aria-hidden="true" />
+                <a href={`tel:+${STORE_CONFIG.whatsappNumber}`}>{STORE_CONFIG.phoneDisplay}</a>
+              </li>
+            )}
             <li>
               <MapPin size={15} aria-hidden="true" />
               <span>Doha, Qatar</span>
             </li>
-            <li>
-              <Instagram size={15} aria-hidden="true" />
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-                @delicious.delight.qa
-              </a>
-            </li>
+            {STORE_CONFIG.instagramUrl && (
+              <li>
+                <Instagram size={15} aria-hidden="true" />
+                <a href={STORE_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer">
+                  {STORE_CONFIG.instagramHandle || 'Instagram'}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Delicious Delight. Baked fresh with care.</span>
-        <span>Made with sugar &amp; soul — just for your moment.</span>
+        <span>© {new Date().getFullYear()} Sugar Petals Confectioneries. Baked fresh with care.</span>
+        <span>Sweetness in every bite — 100% eggless, made to order.</span>
       </div>
     </footer>
   );

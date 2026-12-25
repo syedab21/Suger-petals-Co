@@ -21,15 +21,15 @@ function test(name, fn) {
   console.log(`  ✓ ${name}`);
 }
 
-console.log('Running Delicious Delight test suite...\n');
+console.log('Running Sugar Petals Confectioneries test suite...\n');
 
 test('orderUtils: UTF-8 base64url encode/decode roundtrip', () => {
   const order = {
-    id: 'DD-261203-ABCD',
-    ref: 'DD-261203-ABCD',
+    id: 'SP-261203-ABCD',
+    ref: 'SP-261203-ABCD',
     status: 'pending_admin_review',
     customer: { name: 'Aisha & <Friends>', city: 'Doha' },
-    items: [{ id: 'dd-cocoa', name: 'Truffle Chocolate Cake (Eggless) 🍫', quantity: 2, price_in_cents: 12000 }],
+    items: [{ id: 'sp-truffle-cream', name: 'Truffle Chocolate Cream Cake (Eggless) 🍫', quantity: 2, price_in_cents: 12000 }],
     subtotal_in_cents: 24000,
     total_in_cents: 24000,
   };
@@ -38,7 +38,7 @@ test('orderUtils: UTF-8 base64url encode/decode roundtrip', () => {
   const decoded = decodeOrderPayload(encoded);
   assert.equal(decoded.ref, order.ref);
   assert.equal(decoded.customer.name, 'Aisha & <Friends>');
-  assert.equal(decoded.items[0].name, 'Truffle Chocolate Cake (Eggless) 🍫');
+  assert.equal(decoded.items[0].name, 'Truffle Chocolate Cream Cake (Eggless) 🍫');
 });
 
 test('orderUtils: escapeHtml & minifyHtml sanitize safely', () => {
@@ -56,11 +56,11 @@ test('orderUtils: QAR currency & delivery fee formatting', () => {
 });
 
 test('orderUtils: EmailJS 42KB payload cap trims large HTML keys', () => {
-  const big = { order_ref: 'DD-1', invoice_html: 'x'.repeat(45000) };
+  const big = { order_ref: 'SP-1', invoice_html: 'x'.repeat(45000) };
   const trimmed = ensureEmailPayloadLimit(big, 42000);
   assert.equal('invoice_html' in trimmed, false);
-  assert.equal(trimmed.order_ref, 'DD-1');
-  assert.match(generateOrderRef(), /^DD-\d{6}-[A-Z0-9]{4}$/);
+  assert.equal(trimmed.order_ref, 'SP-1');
+  assert.match(generateOrderRef(), /^SP-\d{6}-[A-Z0-9]{4}$/);
 });
 
 test('catalog & media: all referenced local images exist in public/', () => {
@@ -79,7 +79,7 @@ test('catalog & media: all referenced local images exist in public/', () => {
 });
 
 test('palette: strictly only the 5 brand hex colors across src/, index.html, and favicon.svg', () => {
-  const allowed = new Set(['#C69753', '#F2EBDF', '#756645', '#8E8657', '#BB7352']);
+  const allowed = new Set(['#C59860', '#FEF6EF', '#592814', '#616C50', '#A84C5B']);
   const files = ['index.html', 'public/favicon.svg'];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

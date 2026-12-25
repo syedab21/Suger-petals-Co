@@ -14,9 +14,17 @@ export const supabase = isSupabaseConfigured
     })
   : null;
 
+const whatsappDigits = (import.meta.env.VITE_WHATSAPP_NUMBER || '97431609997').replace(/\D/g, '');
+
 export const STORE_CONFIG = {
-  name: import.meta.env.VITE_STORE_NAME || 'Delicious Delight',
+  name: import.meta.env.VITE_STORE_NAME || 'Sugar Petals Confectioneries',
   currency: (import.meta.env.VITE_STORE_CURRENCY || 'QAR').toUpperCase(),
-  adminEmail: import.meta.env.VITE_ADMIN_EMAIL || 'delicious.delight.qa@gmail.com',
+  adminEmail: import.meta.env.VITE_ADMIN_EMAIL || 'neha.agrawal9@gmail.com',
+  whatsappNumber: whatsappDigits,
+  phoneDisplay: whatsappDigits.startsWith('974') && whatsappDigits.length === 11
+    ? `+974 ${whatsappDigits.slice(3)}`
+    : whatsappDigits ? `+${whatsappDigits}` : '',
+  instagramUrl: (import.meta.env.VITE_INSTAGRAM_URL || '').trim(),
+  instagramHandle: (import.meta.env.VITE_INSTAGRAM_HANDLE || '').trim(),
   logoUrl: import.meta.env.VITE_PUBLIC_LOGO_URL || '/images/brand/logo.jpeg',
 };

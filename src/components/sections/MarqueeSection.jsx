@@ -1,12 +1,12 @@
 import { Cake } from 'lucide-react';
 
 const MARQUEE_ITEMS = [
-  'Freshly Baked',
-  'No Preservatives',
-  'Egg & Eggless',
-  'Custom Themed Cakes',
-  'Bento & Cupcakes',
-  'Made to Order',
+  '100% Eggless',
+  'Fondant Cakes',
+  'Cream Cakes',
+  'Tea Time Cakes',
+  'Cupcakes & Muffins',
+  'Cake Pops',
 ];
 
 export default function MarqueeSection() {

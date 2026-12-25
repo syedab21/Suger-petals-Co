@@ -1,13 +1,14 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
-const CACHE_KEY = 'dd_categories_cache_v1';
+const CACHE_KEY = 'sp_categories_cache_v1';
 
 export const DEFAULT_CATEGORIES = [
-  { id: 'cat-cakes', slug: 'cakes', name: 'Cakes', tagline: 'Signature celebration cakes', image: '/images/cakes/chocolate-heart-truffle.jpeg', isCustom: false },
-  { id: 'cat-bento', slug: 'bento', name: 'Bento', tagline: 'Small cake, big feeling', image: '/images/bento/sweet-as-you-heart.jpeg', isCustom: false },
-  { id: 'cat-cupcakes', slug: 'cupcakes', name: 'Cupcakes', tagline: 'Little celebrations', image: '/images/cupcakes/blue-gold-floral-dozen.jpeg', isCustom: false },
-  { id: 'cat-brownies', slug: 'brownies', name: 'Brownies', tagline: 'Warm, fudgy squares', image: '', isCustom: false },
-  { id: 'cat-cookies', slug: 'cookies', name: 'Cookies', tagline: 'Baked golden, buttery', image: '', isCustom: false },
+  { id: 'cat-fondant', slug: 'fondant', name: 'Fondant Cakes', tagline: 'Sculpted custom themes', image: '/images/custom/harry-potter-fondant-cake.jpg', isCustom: false },
+  { id: 'cat-cream', slug: 'cream', name: 'Cream Cakes', tagline: 'Soft, floral & freshly piped', image: '/images/hero/sugar-petals-hero.jpg', isCustom: false },
+  { id: 'cat-teacakes', slug: 'teacakes', name: 'Tea Time Cakes', tagline: 'Warm, tender loaf slices', image: '/images/teacakes/marble-tea-cake.jpg', isCustom: false },
+  { id: 'cat-cupcakes', slug: 'cupcakes', name: 'Cupcakes', tagline: 'Little frosted celebrations', image: '/images/cupcakes/rose-swirl-cupcakes.jpg', isCustom: false },
+  { id: 'cat-muffins', slug: 'muffins', name: 'Muffins', tagline: 'Golden-domed eggless bakes', image: '/images/muffins/bakery-muffins.jpg', isCustom: false },
+  { id: 'cat-cakepops', slug: 'cakepops', name: 'Cake Pops', tagline: 'Hand-dipped bite-size joy', image: '/images/cakepops/hand-dipped-cake-pops.jpg', isCustom: false },
 ];
 
 export function readCachedCategories() {

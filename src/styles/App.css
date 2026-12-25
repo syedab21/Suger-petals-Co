@@ -597,6 +597,11 @@ main > .section:first-child {
   text-align: center;
   opacity: 0.9;
 }
+.fondant { background: linear-gradient(145deg, var(--cinnamon-wood), var(--camel)); }
+.cream { background: linear-gradient(145deg, var(--camel), var(--cinnamon-wood)); }
+.teacake { background: linear-gradient(145deg, var(--camel), var(--olive-wood)); }
+.muffin { background: linear-gradient(145deg, var(--olive-wood), var(--cinnamon-wood)); }
+.cakepop { background: linear-gradient(145deg, var(--cinnamon-wood), var(--olive-wood)); }
 .cocoa { background: linear-gradient(145deg, var(--cinnamon-wood), var(--olive-wood)); }
 .pistachio { background: linear-gradient(145deg, var(--palm-leaf), var(--olive-wood)); }
 .saffron { background: linear-gradient(145deg, var(--camel), var(--cinnamon-wood)); }
@@ -786,7 +791,7 @@ main > .section:first-child {
   text-transform: uppercase;
 }
 
-/* Responsive Bento Grid (Why Delicious Delight) */
+/* Responsive Bento Grid (Why Sugar Petals) */
 .why {
   background: var(--cream);
 }

@@ -64,11 +64,12 @@ export default function CustomOrderModal({ isOpen, onClose, onSubmitSuccess }) {
                 </label>
 
                 <label>
-                  Egg preference
+                  Cake style
                   <select required data-testid="custom-egg-select">
                     <option value="">Choose one</option>
-                    <option>Egg</option>
-                    <option>Eggless</option>
+                    <option>Cream Cake (Eggless)</option>
+                    <option>Fondant Cake (Eggless)</option>
+                    <option>Tea Time Cake (Eggless)</option>
                   </select>
                 </label>
               </div>

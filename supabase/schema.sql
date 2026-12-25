@@ -1,7 +1,7 @@
 -- ==============================================================================
--- DELICIOUS DELIGHT — SUPABASE 2-STEP COD E-COMMERCE SCHEMA (IDEMPOTENT)
--- Run in Supabase Dashboard -> SQL Editor. Safe to re-run.
--- Replace 'delicious.delight.qa@gmail.com' with your real admin auth email.
+-- SUGAR PETALS CONFECTIONERIES — SUPABASE 2-STEP COD E-COMMERCE SCHEMA
+-- Run in Supabase Dashboard -> SQL Editor on a NEW Supabase project.
+-- Idempotent (safe to re-run). Admin email: neha.agrawal9@gmail.com (lowercase).
 -- ==============================================================================
 
 -- 1. PRODUCTS TABLE ------------------------------------------------------------
@@ -118,15 +118,15 @@ DROP POLICY IF EXISTS "Admin manages products" ON public.products;
 CREATE POLICY "Admin manages products"
   ON public.products FOR ALL
   TO authenticated
-  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com')
-  WITH CHECK (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
+  USING (lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com')
+  WITH CHECK (lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com');
 
 DROP POLICY IF EXISTS "Admin manages categories" ON public.categories;
 CREATE POLICY "Admin manages categories"
   ON public.categories FOR ALL
   TO authenticated
-  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com')
-  WITH CHECK (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
+  USING (lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com')
+  WITH CHECK (lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com');
 
 -- Orders: anyone can place a pending order; only admin reads/updates/deletes
 GRANT INSERT ON public.orders TO anon;
@@ -143,20 +143,20 @@ DROP POLICY IF EXISTS "Admin reads orders" ON public.orders;
 CREATE POLICY "Admin reads orders"
   ON public.orders FOR SELECT
   TO authenticated
-  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
+  USING (lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com');
 
 DROP POLICY IF EXISTS "Admin updates orders" ON public.orders;
 CREATE POLICY "Admin updates orders"
   ON public.orders FOR UPDATE
   TO authenticated
-  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com')
-  WITH CHECK (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
+  USING (lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com')
+  WITH CHECK (lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com');
 
 DROP POLICY IF EXISTS "Admin deletes orders" ON public.orders;
 CREATE POLICY "Admin deletes orders"
   ON public.orders FOR DELETE
   TO authenticated
-  USING (((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com');
+  USING (lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com');
 
 -- 6. STORAGE BUCKET FOR PRODUCT & CATEGORY IMAGES ------------------------------
 INSERT INTO storage.buckets (id, name, public)
@@ -175,7 +175,7 @@ CREATE POLICY "Admin uploads product images"
   TO authenticated
   WITH CHECK (
     bucket_id = 'product-images'
-    AND ((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com'
+    AND lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com'
   );
 
 DROP POLICY IF EXISTS "Admin deletes product images" ON storage.objects;
@@ -184,17 +184,18 @@ CREATE POLICY "Admin deletes product images"
   TO authenticated
   USING (
     bucket_id = 'product-images'
-    AND ((select auth.jwt()) ->> 'email') = 'delicious.delight.qa@gmail.com'
+    AND lower((select auth.jwt()) ->> 'email') = 'neha.agrawal9@gmail.com'
   );
 
 -- 7. SEED DEFAULT BAKERY CATEGORIES --------------------------------------------
 INSERT INTO public.categories (id, slug, name, tagline, image, "isCustom")
 VALUES
-  ('cat-cakes', 'cakes', 'Cakes', 'Signature celebration cakes', '/images/cakes/chocolate-heart-truffle.jpeg', false),
-  ('cat-bento', 'bento', 'Bento', 'Small cake, big feeling', '/images/bento/sweet-as-you-heart.jpeg', false),
-  ('cat-cupcakes', 'cupcakes', 'Cupcakes', 'Little celebrations', '/images/cupcakes/blue-gold-floral-dozen.jpeg', false),
-  ('cat-brownies', 'brownies', 'Brownies', 'Warm, fudgy squares', '', false),
-  ('cat-cookies', 'cookies', 'Cookies', 'Baked golden, buttery', '', false)
+  ('cat-fondant', 'fondant', 'Fondant Cakes', 'Sculpted custom themes', '/images/custom/harry-potter-fondant-cake.jpg', false),
+  ('cat-cream', 'cream', 'Cream Cakes', 'Soft, floral & freshly piped', '/images/hero/sugar-petals-hero.jpg', false),
+  ('cat-teacakes', 'teacakes', 'Tea Time Cakes', 'Warm, tender loaf slices', '/images/teacakes/marble-tea-cake.jpg', false),
+  ('cat-cupcakes', 'cupcakes', 'Cupcakes', 'Little frosted celebrations', '/images/cupcakes/rose-swirl-cupcakes.jpg', false),
+  ('cat-muffins', 'muffins', 'Muffins', 'Golden-domed eggless bakes', '/images/muffins/bakery-muffins.jpg', false),
+  ('cat-cakepops', 'cakepops', 'Cake Pops', 'Hand-dipped bite-size joy', '/images/cakepops/hand-dipped-cake-pops.jpg', false)
 ON CONFLICT (slug) DO NOTHING;
 
 -- 8. SEED EXISTING STOREFRONT PRODUCTS (edit prices later in /admin/products) ---
@@ -202,18 +203,18 @@ INSERT INTO public.products (
   id, title, subtitle, description, price_in_cents, currency, price_formatted, image, category_slug
 )
 VALUES
-  ('dd-cocoa', 'Truffle Chocolate Cake', 'A dark, glossy classic', 'A dark, glossy classic', 0, 'qar', 'Price on request', '/images/cakes/chocolate-heart-truffle.jpeg', 'cakes'),
-  ('dd-pistachio', 'Chocolate Kunafa Pistachio', 'Crisp, creamy, unexpected', 'Crisp, creamy, unexpected', 0, 'qar', 'Price on request', '/images/bento/pistachio-crescent-boxes.jpeg', 'cakes'),
-  ('dd-saffron', 'Rasmalai Cake', 'Cardamom · saffron · cream', 'Cardamom · saffron · cream', 0, 'qar', 'Price on request', '/images/cakes/ivory-floral-pearl.jpeg', 'cakes'),
-  ('dd-biscoff', 'Biscoff Cheesecake', 'Caramel biscuit cloud', 'Caramel biscuit cloud', 0, 'qar', 'Price on request', '', 'cakes'),
-  ('dd-bento', 'Bento Cakes — All Types', 'Small cake, big feeling', 'Small cake, big feeling', 0, 'qar', 'Price on request', '/images/bento/sweet-as-you-heart.jpeg', 'bento'),
-  ('dd-cupcake', 'Cupcakes', 'Little celebrations', 'Little celebrations', 0, 'qar', 'Price on request', '/images/cupcakes/blue-gold-floral-dozen.jpeg', 'cupcakes'),
-  ('dd-brownie', 'Brownies', 'Warm, fudgy squares', 'Warm, fudgy squares', 0, 'qar', 'Price on request', '', 'brownies'),
-  ('dd-cookie', 'Delicious Butter Cookies', 'Baked golden, buttery', 'Baked golden, buttery', 0, 'qar', 'Price on request', '', 'cookies'),
-  ('dd-opera', 'Opera Cake', 'Layers worth lingering over', 'Layers worth lingering over', 0, 'qar', 'Price on request', '', 'cakes'),
-  ('dd-hazelnut', 'Ferrero Rocher Cake', 'Hazelnut, chocolate, more', 'Hazelnut, chocolate, more', 0, 'qar', 'Price on request', '', 'cakes'),
-  ('dd-berry', 'Strawberry Berry Cake', 'Bright berries, soft sponge', 'Bright berries, soft sponge', 0, 'qar', 'Price on request', '/images/cakes/pink-pleated-floral.jpeg', 'cakes'),
-  ('dd-custom', 'Custom Themed Cakes', 'Made around your story', 'Made around your story', 0, 'qar', 'Price on request', '/images/custom/fairy-garden-two-tier.jpeg', 'bento')
+  ('sp-fairy-fondant', 'Harry Potter Fondant Cake', 'Hand-sculpted Snitch, scarf & owl tier', 'Hand-sculpted Snitch, scarf & owl tier', 0, 'qar', 'Price on request', '/images/custom/harry-potter-fondant-cake.jpg', 'fondant'),
+  ('sp-floral-fondant', 'Little Mermaid Theme Cake', 'Custom under-the-sea eggless creation', 'Custom under-the-sea eggless creation', 0, 'qar', 'Price on request', '/images/custom/little-mermaid-ariel-cake.jpg', 'fondant'),
+  ('sp-blush-cream', 'Signature Rose Cream Cake', 'Two-tier ivory & blush sugar roses', 'Two-tier ivory & blush sugar roses', 0, 'qar', 'Price on request', '/images/hero/sugar-petals-hero.jpg', 'cream'),
+  ('sp-truffle-cream', 'Chocolate Ganache Truffle Cake', 'Rich dark eggless chocolate classic', 'Rich dark eggless chocolate classic', 0, 'qar', 'Price on request', '/images/cakes/chocolate-ganache-truffle.jpg', 'cream'),
+  ('sp-ivory-cream', 'Peacock Feather Berry Cake', 'Hand-painted cream & gold-dusted berries', 'Hand-painted cream & gold-dusted berries', 0, 'qar', 'Price on request', '/images/cakes/peacock-feather-berry-cake.jpg', 'cream'),
+  ('sp-berry-cream', 'Vintage Pearl Heart Cake', 'Warm ivory piping & delicate pearls', 'Warm ivory piping & delicate pearls', 0, 'qar', 'Price on request', '/images/cakes/vintage-pearl-heart-cake.jpg', 'cream'),
+  ('sp-marble-tea', 'Marble Vanilla Tea Loaf', 'Swirled cocoa, pistachio & rose petals', 'Swirled cocoa, pistachio & rose petals', 0, 'qar', 'Price on request', '/images/teacakes/marble-tea-cake.jpg', 'teacakes'),
+  ('sp-pistachio-tea', 'Heart Dry Fruit Tea Cake', 'Rich roasted nuts & spiced fruit bake', 'Rich roasted nuts & spiced fruit bake', 0, 'qar', 'Price on request', '/images/teacakes/dry-fruit-heart-tea-cake.jpg', 'teacakes'),
+  ('sp-floral-cupcakes', 'Blush Rose Swirl Cupcakes', 'Silky eggless buttercream rose swirls', 'Silky eggless buttercream rose swirls', 0, 'qar', 'Price on request', '/images/cupcakes/rose-swirl-cupcakes.jpg', 'cupcakes'),
+  ('sp-butterfly-cupcakes', 'Painted Floral Celebration Cake', 'Vibrant palette-knife eggless florals', 'Vibrant palette-knife eggless florals', 0, 'qar', 'Price on request', '/images/cakes/floral-buttercream-cake.jpg', 'cream'),
+  ('sp-bakery-muffins', 'Choc Chip & Berry Muffins', 'Golden-domed eggless bakery muffins', 'Golden-domed eggless bakery muffins', 0, 'qar', 'Price on request', '/images/muffins/bakery-muffins.jpg', 'muffins'),
+  ('sp-cake-pops', 'Hand-Dipped Eggless Cake Pops', 'Blush, ivory & cocoa with gold flecks', 'Blush, ivory & cocoa with gold flecks', 0, 'qar', 'Price on request', '/images/cakepops/hand-dipped-cake-pops.jpg', 'cakepops')
 ON CONFLICT (id) DO NOTHING;
 
 -- 9. REALTIME & SCHEMA CACHE REFRESH -------------------------------------------
